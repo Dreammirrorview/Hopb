@@ -1,0 +1,18 @@
+function handleLogout(){
+  currentUser=null;
+  document.querySelectorAll('.page').forEach(p=>{p.classList.remove('active');p.style.display='none'});
+  document.getElementById('coverPage').style.display='flex';
+  document.getElementById('coverPage').classList.add('active');
+  stopAllMining();
+  DB.tradingState.active=false;
+  toast('Logged out successfully','info');
+}
+
+// ==================== REGISTRATION ====================
+function handleRegister(){
+  const name=document.getElementById('regName').value.trim();
+  const email=document.getElementById('regEmail').value.trim();
+  const phone=document.getElementById('regPhone').value.trim();
+  const password=document.getElementById('regPassword').value;
+  const dob=document.getElementById('regDob').value;
+  const gender=document.getElementById('regGender').value;

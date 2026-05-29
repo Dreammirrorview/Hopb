@@ -1,0 +1,41 @@
+  sel.innerHTML='<option value="">-- Select Customer --</option>'+DB.customers.map(c=>`<option value="${c.id}">${c.name} - ${c.accountNo}</option>`).join('');
+}
+
+function loadCustomerBalance(){
+  const id=parseInt(document.getElementById('balanceCustomer').value);
+  const editor=document.getElementById('balanceEditor');
+  if(!id){editor.style.display='none';return}
+  const c=DB.customers.find(x=>x.id===id);
+  if(!c){editor.style.display='none';return}
+  editor.style.display='block';
+  
+  const cards=document.getElementById('balanceCards');
+  cards.innerHTML=Object.entries(c.balances).map(([cur,amt])=>`<div class="stat-card"><div class="label">${cur}</div><div class="value">${formatCurrency(amt,cur)}</div></div>`).join('');
+  
+  const curSel=document.getElementById('balCurrency');
+  curSel.innerHTML=Object.keys(c.balances).map(cur=>`<option value="${cur}">${cur} - ${CURRENCIES[cur]||''}</option>`).join('');
+}
+
+function editBalance(type){
+  const id=parseInt(document.getElementById('balanceCustomer').value);
+  const c=DB.customers.find(x=>x.id===id);if(!c)return;
+  const cur=document.getElementById('balCurrency').value;
+  const amt=parseFloat(document.getElementById('balAmount').value);
+  if(!amt||amt<=0){toast('Enter a valid amount','error');return}
+  
+  if(type==='credit'){c.balances[cur]+=amt;}
+  else{
+    if(c.balances[cur]<amt){toast('Insufficient balance','error');return}
+    c.balances[cur]-=amt;
+  }
+  
+  DB.transactions.push({ref:genTxRef(),type,amount:amt,currency:cur,senderName:type==='credit'?'Admin':c.name,recipientName:type==='credit'?c.name:'Admin',recipientAccount:c.accountNo,narration:`Admin ${type} - ${cur}`,date:formatDate(),status:'success',method:'Manual'});
+  
+  loadCustomerBalance();
+  updateAdminStats();
+  toast(`${type==='credit'?'Credited':'Debited'} ${formatCurrency(amt,cur)}`,'success');
+  addSecurityLog(`Admin ${type}ed ${formatCurrency(amt,cur)} to ${c.name} (${c.accountNo})`,'INFO');
+}
+
+// ==================== TRANSFERS ====================
+function populateBankSelects(){

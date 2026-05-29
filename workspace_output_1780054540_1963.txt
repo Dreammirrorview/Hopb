@@ -1,0 +1,5 @@
+849:const CRYPTO_LIST = ['BTC','ETH','USDT','BNB','SOL','TRX','XRP','DOGE','ADA','DOT','MATIC','LINK','PLG','TON','LTC'];
+1006:  CRYPTO_LIST.forEach(c=>{customer.walletAddresses[c]=genWallet()});
+1122:  CRYPTO_LIST.forEach(c=>{customer.walletAddresses[c]=genWallet()});
+1345:  CRYPTO_LIST.forEach(c=>{
+1353:  cards.innerHTML=CRYPTO_LIST.slice(0,8).map(c=>`<div class="stat-card"><div class="label">${c}</div><div class="value" style="font-size:1.2em">${DB.cryptoBalances[c].toFixed(c==='BTC'?8:2)}</div><div class="sub">${c==='PLG'?'1 PLG = $1.00':''}</div></div>`).join('');

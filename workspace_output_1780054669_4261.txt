@@ -1,0 +1,5 @@
+383:<div id="balanceEditor" style="display:none">
+396:<button class="btn btn-success" onclick="editBalance('credit')">✅ Credit</button>
+397:<button class="btn btn-danger" onclick="editBalance('debit')">❌ Debit</button>
+1195:  const editor=document.getElementById('balanceEditor');
+1208:function editBalance(type){

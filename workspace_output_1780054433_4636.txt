@@ -1,0 +1,5 @@
+317:<div class="nav-item" onclick="handleLogout()" style="margin-top:auto;border-top:1px solid var(--border)"><span class="icon">🚪</span><span>Logout</span></div>
+328:<button class="btn btn-sm btn-secondary" onclick="handleLogout()">Logout</button>
+700:<div class="nav-item" onclick="handleLogout()" style="margin-top:auto;border-top:1px solid var(--border)"><span class="icon">🚪</span><span>Logout</span></div>
+711:<button class="btn btn-sm btn-secondary" onclick="handleLogout()">Logout</button>
+963:function handleLogout(){

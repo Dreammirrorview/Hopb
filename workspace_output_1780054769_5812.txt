@@ -1,0 +1,10 @@
+372:<tbody id="customerTableBody"></tbody>
+693:<div class="nav-item active" onclick="showCustTab('c-overview')"><span class="icon">📊</span><span>Overview</span></div>
+694:<div class="nav-item" onclick="showCustTab('c-transfer')"><span class="icon">💸</span><span>Transfer</span></div>
+695:<div class="nav-item" onclick="showCustTab('c-wallet')"><span class="icon">👛</span><span>Wallet</span></div>
+696:<div class="nav-item" onclick="showCustTab('c-history')"><span class="icon">📋</span><span>History</span></div>
+697:<div class="nav-item" onclick="showCustTab('c-cards')"><span class="icon">💳</span><span>My Cards</span></div>
+698:<div class="nav-item" onclick="showCustTab('c-profile')"><span class="icon">👤</span><span>Profile</span></div>
+699:<div class="nav-item" onclick="showCustTab('c-chat')"><span class="icon">💬</span><span>Support</span></div>
+706:<h3 id="custTabTitle">📊 My Account</h3>
+1142:  const tbody=document.getElementById('customerTableBody');

@@ -1,0 +1,8 @@
+function renderMiningCards(){
+  const container=document.getElementById('miningCards');
+  if(!container)return;
+  const allMiners=[...CRYPTO_LIST.map(c=>({name:c,...DB.miningState[c]})),...['USD','EUR','GBP','NGN'].map(c=>({name:c,...DB.miningState[c]}))];
+  container.innerHTML=allMiners.map(m=>`<div class="miner-card">
+    <div class="miner-header"><strong>${m.name}</strong><span class="badge ${m.active?'badge-success':'badge-danger'}">${m.active?'Mining':'Stopped'}</span></div>
+    <div class="miner-progress"><div class="miner-progress-bar" style="width:${(m.progress/m.target*100).toFixed(1)}%"></div></div>
+    <div class="miner-stats"><span>${m.progress.toFixed(m.name==='BTC'?8:2)} / ${m.target} ${m.name}</span><span>Hash: ${m.hashRate||0} H/s</span></div>

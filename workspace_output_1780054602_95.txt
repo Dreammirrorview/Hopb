@@ -1,0 +1,5 @@
+<select id="loginRole">
+<option value="admin">Administrator</option>
+<option value="customer">Customer</option>
+</select>
+</div>

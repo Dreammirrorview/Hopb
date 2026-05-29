@@ -1,0 +1,10 @@
+60:#adminDashboard{display:none;background:var(--bg)}
+145:#customerDashboard{display:none;background:var(--bg)}
+297:<div id="adminDashboard">
+688:<div id="customerDashboard">
+923:      document.getElementById('adminDashboard').style.display='block';
+925:      document.getElementById('adminDashboard').classList.add('active');
+934:      document.getElementById('adminDashboard').style.display='block';
+936:      document.getElementById('adminDashboard').classList.add('active');
+951:    document.getElementById('customerDashboard').style.display='block';
+953:    document.getElementById('customerDashboard').classList.add('active');

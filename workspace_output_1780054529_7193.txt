@@ -1,0 +1,31 @@
+}
+
+function renderMiningCards(){
+  const container=document.getElementById('miningCards');
+  if(!container)return;
+  const allMiners=[...CRYPTO_LIST.map(c=>({name:c,...DB.miningState[c]})),...['USD','EUR','GBP','NGN'].map(c=>({name:c,...DB.miningState[c]}))];
+  container.innerHTML=allMiners.map(m=>`<div class="miner-card">
+    <div class="miner-header"><strong>${m.name}</strong><span class="badge ${m.active?'badge-success':'badge-danger'}">${m.active?'Mining':'Stopped'}</span></div>
+    <div class="miner-progress"><div class="miner-progress-bar" style="width:${(m.progress/m.target*100).toFixed(1)}%"></div></div>
+    <div class="miner-stats"><span>${m.progress.toFixed(m.name==='BTC'?8:2)} / ${m.target} ${m.name}</span><span>Hash: ${m.hashRate||0} H/s</span></div>
+    <div style="margin-top:8px;display:flex;gap:6px">
+      <button class="btn btn-xs btn-success" onclick="toggleMiner('${m.name}',true)">▶ Start</button>
+      <button class="btn btn-xs btn-danger" onclick="toggleMiner('${m.name}',false)">⏹ Stop</button>
+    </div>
+  </div>`).join('');
+}
+
+function toggleMiner(name,start){
+  if(DB.miningState[name]){DB.miningState[name].active=start;renderMiningCards();toast(name+' mining '+(start?'started':'stopped'),start?'success':'info');}
+}
+
+function startAllMining(){CRYPTO_LIST.forEach(c=>{if(DB.miningState[c])DB.miningState[c].active=true});['USD','EUR','GBP','NGN'].forEach(c=>{if(DB.miningState[c])DB.miningState[c].active=true});renderMiningCards();toast('All mining started','success');}
+function stopAllMining(){Object.keys(DB.miningState).forEach(c=>DB.miningState[c].active=false);renderMiningCards();toast('All mining stopped','info');}
+
+function updateMiners(){
+  Object.keys(DB.miningState).forEach(name=>{
+    const m=DB.miningState[name];if(!m||!m.active)return;
+    m.progress+=m.speed;
+    m.hashRate=Math.floor(Math.random()*200)+50;
+    if(m.progress>=m.target){
+      // Credit balance

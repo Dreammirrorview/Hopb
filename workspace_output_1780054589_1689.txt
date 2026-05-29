@@ -1,0 +1,10 @@
+191:<div id="loginPage" class="page">
+195:<h2 id="loginTitle">Global Pilgrim Bank</h2>
+196:<p style="color:var(--muted);font-size:.85em" id="loginSubtitle">Secure Digital Banking</p>
+198:<div class="login-tab" id="loginTabs">
+203:<div id="loginForm">
+206:<input type="text" id="loginUsername" placeholder="Enter username or account number">
+210:<input type="password" id="loginPassword" placeholder="Enter password or PIN">
+214:<select id="loginRole">
+219:<div class="form-msg" id="loginMsg"></div>
+878:    const roleSelect=document.getElementById('loginRole');

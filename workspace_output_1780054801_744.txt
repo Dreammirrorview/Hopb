@@ -1,0 +1,13 @@
+  document.getElementById('customerDashboard').style.display='none';
+  document.getElementById('customerDashboard').classList.remove('active');
+  document.getElementById('coverPage').style.display='flex';
+  document.getElementById('coverPage').classList.add('active');
+  stopAllMining();
+  DB.tradingState.active=false;
+  toast('Logged out successfully','info');
+}
+
+// ==================== REGISTRATION ====================
+function handleRegister(){
+  const name=document.getElementById('regName').value.trim();
+  const email=document.getElementById('regEmail').value.trim();

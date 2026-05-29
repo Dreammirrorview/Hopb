@@ -1,0 +1,45 @@
+function initAdminDashboard(){
+  populateCountrySelect();
+  populateBankSelects();
+  updateAdminStats();
+  renderCustomers();
+  renderBankList('commercial');
+  initMining();
+  initCryptoSection();
+  initTradingChart();
+  initBetting();
+  initPayroll();
+  initCards();
+  initTerminal();
+  initSecuritySection();
+  initKYC();
+  updateDateTime();
+  setInterval(updateDateTime,1000);
+  setInterval(updateMiners,1000);
+  setInterval(updateAutoTrading,2000);
+}
+
+function updateDateTime(){
+  const dt=formatDate();
+  const el1=document.getElementById('adminDateTime');if(el1)el1.textContent=dt;
+  const el2=document.getElementById('custDateTime');if(el2)el2.textContent=dt;
+}
+
+function updateAdminStats(){
+  document.getElementById('statCustomers').textContent=DB.customers.length;
+  document.getElementById('statBalance').textContent=formatCurrency(DB.adminBalances.NGN,'NGN');
+  document.getElementById('statTxToday').textContent=DB.transactions.filter(t=>t.date===formatDate().split(' ')[0]).length;
+  document.getElementById('statPilgrim').textContent=DB.cryptoBalances.PLG.toFixed(2)+' PLG';
+  document.getElementById('statBtc').textContent=DB.cryptoBalances.BTC.toFixed(8)+' BTC';
+  const totalProfit=DB.tradingState.profitBalance;
+  document.getElementById('statProfit').textContent='$'+totalProfit.toFixed(2);
+  
+  // Recent activity
+  const ra=document.getElementById('recentActivity');
+  ra.innerHTML=DB.transactions.slice(-10).reverse().map(t=>`<div style="padding:8px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+    <div><span class="badge ${t.type==='credit'?'badge-success':'badge-danger'}">${t.type.toUpperCase()}</span> ${t.recipientName||t.senderName||'N/A'} - ${t.narration||'Transfer'}</div>
+    <div style="text-align:right"><div style="font-weight:700;color:${t.type==='credit'?'var(--success)':'var(--danger)'}">${t.type==='credit'?'+':'−'}${formatCurrency(t.amount,t.currency)}</div><div style="font-size:.75em;color:var(--muted)">${t.date}</div></div>
+  </div>`).join('')||'<p style="color:var(--muted);text-align:center;padding:20px">No transactions yet</p>';
+}
+
+function showAdminTab(tabId){

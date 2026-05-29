@@ -1,0 +1,91 @@
+
+// ==================== PAGE NAVIGATION ====================
+function showPage(pageId,role='admin'){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const page=document.getElementById(pageId);
+  if(page){page.classList.add('active');page.style.display='flex';}
+  if(pageId==='loginPage'){
+    page.style.display='flex';
+    const roleSelect=document.getElementById('loginRole');
+    if(role==='admin'){roleSelect.value='admin';document.getElementById('loginTitle').textContent='Admin Login';}
+    else if(role==='customer'){roleSelect.value='customer';document.getElementById('loginTitle').textContent='Customer Login';}
+    else if(role==='register'){switchLoginTab('register');}
+  }
+  if(pageId==='coverPage')page.style.display='flex';
+}
+
+function switchLoginTab(tab){
+  document.getElementById('loginForm').style.display=tab==='login'?'block':'none';
+  document.getElementById('registerForm').style.display=tab==='register'?'block':'none';
+  document.getElementById('forgotForm').style.display=tab==='forgot'?'block':'none';
+  const tabs=document.querySelectorAll('.login-tab button');
+  tabs.forEach((t,i)=>{t.classList.toggle('active',(tab==='login'&&i===0)||(tab==='register'&&i===1))});
+}
+
+function handleForgotPassword(){
+  switchLoginTab('forgot');
+}
+
+function handleForgotSubmit(){
+  const email=document.getElementById('forgotEmail').value;
+  if(!email){document.getElementById('forgotMsg').className='form-msg error';document.getElementById('forgotMsg').textContent='Please enter your email';return}
+  const cust=DB.customers.find(c=>c.email===email);
+  if(cust){
+    document.getElementById('forgotMsg').className='form-msg success';
+    document.getElementById('forgotMsg').textContent='Recovery link sent to '+email+'. Check your inbox.';
+    toast('Password recovery email sent!','success');
+  }else{
+    document.getElementById('forgotMsg').className='form-msg error';
+    document.getElementById('forgotMsg').textContent='Email not found in our system';
+  }
+}
+
+// ==================== AUTH ====================
+let currentUser=null;
+function handleLogin(){
+  const username=document.getElementById('loginUsername').value.trim();
+  const password=document.getElementById('loginPassword').value;
+  const role=document.getElementById('loginRole').value;
+  const msg=document.getElementById('loginMsg');
+  
+  if(role==='admin'){
+    if(username===DB.admin.username&&password===DB.admin.password){
+      currentUser={...DB.admin,role:'admin'};
+      document.getElementById('adminDashboard').style.display='block';
+      document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+      document.getElementById('adminDashboard').classList.add('active');
+      initAdminDashboard();
+      addSecurityLog('Admin login successful','INFO');
+      toast('Welcome, '+DB.admin.name,'success');
+      return;
+    }
+    // Also support old credentials
+    if(username==='olawale'&&password==='pilgrimolawale'){
+      currentUser={...DB.admin,role:'admin'};
+      document.getElementById('adminDashboard').style.display='block';
+      document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+      document.getElementById('adminDashboard').classList.add('active');
+      initAdminDashboard();
+      addSecurityLog('Admin login successful (alt credentials)','INFO');
+      toast('Welcome, '+DB.admin.name,'success');
+      return;
+    }
+    msg.className='form-msg error';msg.textContent='Invalid admin credentials';
+    addSecurityLog('Failed admin login attempt: '+username,'WARN');
+    return;
+  }
+  
+  // Customer login
+  const cust=DB.customers.find(c=>(c.accountNo===username||c.email===username||c.phone===username)&&c.password===password&&c.status==='approved');
+  if(cust){
+    currentUser={...cust,role:'customer'};
+    document.getElementById('customerDashboard').style.display='block';
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.getElementById('customerDashboard').classList.add('active');
+    initCustomerDashboard();
+    toast('Welcome back, '+cust.name,'success');
+    return;
+  }
+  const pending=DB.customers.find(c=>(c.accountNo===username||c.email===username)&&c.password===password&&c.status==='pending');
+  if(pending){msg.className='form-msg error';msg.textContent='Your account is pending approval. Please wait for admin verification.';return;}
+  msg.className='form-msg error';msg.textContent='Invalid credentials or account not found';

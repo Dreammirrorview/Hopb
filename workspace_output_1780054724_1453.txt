@@ -1,0 +1,21 @@
+function showAdminTab(tabId){
+  document.querySelectorAll('#adminDashboard .tab-content').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-'+tabId).classList.add('active');
+  document.querySelectorAll('#adminDashboard .nav-item').forEach(n=>n.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  const titles={overview:'📊 Dashboard Overview',customers:'👥 Customer Management',balances:'💰 Edit Balances',transfers:'💸 Transfers & Payments',wallets:'👛 Crypto Wallets',mining:'⛏️ Mining Engine',trading:'📈 Trading Platform',betting:'⚽ Sports Betting',cards:'💳 Cards & ATM',banks:'🏦 Banks & Networks',payroll:'📋 Payroll System',terminal:'🖥️ System Terminal',security:'🔒 Security & Monitoring',kyc:'✅ KYC Verification',settings:'⚙️ Settings'};
+  document.getElementById('adminTabTitle').textContent=titles[tabId]||tabId;
+  if(tabId==='balances')populateBalanceCustomerSelect();
+  if(tabId==='transfers')populateTxCustomerSelect();
+  if(tabId==='wallets')renderCryptoSection();
+  if(tabId==='cards')renderCards();
+  if(tabId==='kyc')renderKYC();
+  if(tabId==='security')renderSecurityLog();
+  if(tabId==='customers')renderCustomers();
+}
+
+// ==================== CUSTOMER MANAGEMENT ====================
+function openCreateCustomer(){
+  document.getElementById('custModalTitle').textContent='Create Customer Account';
+  const body=document.getElementById('custModalBody');
+  body.innerHTML=`

@@ -1,0 +1,11 @@
+821:  miningState: {},
+1347:    if(!DB.miningState[c])DB.miningState[c]={active:false,progress:0,speed:0.00000001,hashRate:0};
+1414:    if(!DB.miningState[c])DB.miningState[c]={active:false,progress:0,target:c==='BTC'?1:c==='ETH'?1:c==='PLG'?1:1,speed:c==='BTC'?0.00000001:c==='ETH'?0.0001:0.001,hashRate:Math.floor(Math.random()*100)+50};
+1417:    if(!DB.miningState[c])DB.miningState[c]={active:false,progress:0,target:100,speed:0.028,hashRate:0};
+1425:  const allMiners=[...CRYPTO_LIST.map(c=>({name:c,...DB.miningState[c]})),...['USD','EUR','GBP','NGN'].map(c=>({name:c,...DB.miningState[c]}))];
+1438:  if(DB.miningState[name]){DB.miningState[name].active=start;renderMiningCards();toast(name+' mining '+(start?'started':'stopped'),start?'success':'info');}
+1441:function startAllMining(){CRYPTO_LIST.forEach(c=>{if(DB.miningState[c])DB.miningState[c].active=true});['USD','EUR','GBP','NGN'].forEach(c=>{if(DB.miningState[c])DB.miningState[c].active=true});renderMiningCards();toast('All mining started','success');}
+1442:function stopAllMining(){Object.keys(DB.miningState).forEach(c=>DB.miningState[c].active=false);renderMiningCards();toast('All mining stopped','info');}
+1445:  Object.keys(DB.miningState).forEach(name=>{
+1446:    const m=DB.miningState[name];if(!m||!m.active)return;
+1791:  else if(c==='mining')term.innerHTML+=`<div class="line">[MINING] Active: ${Object.values(DB.miningState).filter(m=>m.active).length} miners running</div>`;

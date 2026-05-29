@@ -1,0 +1,19 @@
+function showCustTab(tabId){
+  document.querySelectorAll('#customerDashboard .tab-content').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-'+tabId).classList.add('active');
+  document.querySelectorAll('#customerDashboard .nav-item').forEach(n=>n.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+}
+
+function custTransfer(){
+  const name=document.getElementById('ctxName').value.trim();
+  const bankCode=document.getElementById('ctxBank').value;
+  const bankName=document.getElementById('ctxBank').options[document.getElementById('ctxBank').selectedIndex]?.dataset?.name||'';
+  const account=document.getElementById('ctxAccount').value.trim();
+  const amount=parseFloat(document.getElementById('ctxAmount').value);
+  const currency=document.getElementById('ctxCurrency').value;
+  const narration=document.getElementById('ctxNarration').value.trim();
+  
+  if(!name||!bankCode||!account||!amount){toast('Fill all fields','error');return}
+  
+  const c=DB.customers.find(x=>x.id===currentUser.id);

@@ -1,0 +1,1 @@
+1447:function stopAllMining(){Object.keys(DB.miningState).forEach(c=>DB.miningState[c].active=false);renderMiningCards();toast('All mining stopped','info');}
