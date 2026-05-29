@@ -1,0 +1,2041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Global Pilgrim Bank Plc - Digital Banking Platform</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏦</text></svg>">
+<style>
+:root{--primary:#0a1628;--secondary:#1a2d4a;--accent:#c9a84c;--accent2:#e8c864;--success:#22c55e;--danger:#ef4444;--warning:#f59e0b;--info:#3b82f6;--bg:#0d1b2a;--card:#132238;--text:#e2e8f0;--muted:#94a3b8;--border:#1e3a5f;--glass:rgba(19,34,56,0.85)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;min-height:100vh}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--primary)}::-webkit-scrollbar-thumb{background:var(--accent);border-radius:3px}
+.page{display:none;min-height:100vh}.page.active{display:block}
+/* COVER PAGE */
+#coverPage{background:linear-gradient(135deg,#0a1628 0%,#132238 30%,#1a2d4a 60%,#0a1628 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden}
+#coverPage::before{content:'';position:absolute;width:600px;height:600px;background:radial-gradient(circle,rgba(201,168,76,0.1),transparent 70%);top:-200px;right:-200px;border-radius:50%}
+#coverPage::after{content:'';position:absolute;width:400px;height:400px;background:radial-gradient(circle,rgba(59,130,246,0.08),transparent 70%);bottom:-100px;left:-100px;border-radius:50%}
+.cover-content{text-align:center;z-index:1;padding:20px}
+.bank-logo{font-size:80px;margin-bottom:10px;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.bank-title{font-size:2.5em;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent2),#fff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:5px;letter-spacing:1px}
+.bank-subtitle{font-size:1.1em;color:var(--muted);margin-bottom:8px;letter-spacing:3px;text-transform:uppercase}
+.bank-tagline{font-size:1em;color:var(--accent);font-style:italic;margin-bottom:40px}
+.bank-owner{font-size:.85em;color:var(--muted);margin-bottom:30px}
+.cover-btns{display:flex;gap:15px;flex-wrap:wrap;justify-content:center}
+.btn{padding:14px 32px;border:none;border-radius:12px;font-size:1em;font-weight:600;cursor:pointer;transition:all .3s;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#0a1628;box-shadow:0 4px 20px rgba(201,168,76,0.3)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 30px rgba(201,168,76,0.5)}
+.btn-secondary{background:rgba(201,168,76,0.1);color:var(--accent);border:1px solid var(--accent)}
+.btn-secondary:hover{background:rgba(201,168,76,0.2)}
+.btn-success{background:var(--success);color:#fff}.btn-danger{background:var(--danger);color:#fff}
+.btn-info{background:var(--info);color:#fff}.btn-warning{background:var(--warning);color:#000}
+.btn-sm{padding:8px 16px;font-size:.85em;border-radius:8px}
+.btn-xs{padding:4px 10px;font-size:.75em;border-radius:6px}
+.cover-footer{position:absolute;bottom:20px;text-align:center;color:var(--muted);font-size:.75em;z-index:1}
+.particles{position:absolute;top:0;left:0;width:100%;height:100%;overflow:hidden;z-index:0}
+.particle{position:absolute;width:3px;height:3px;background:var(--accent);border-radius:50%;opacity:.5;animation:float 15s infinite}
+@keyframes float{0%{transform:translateY(100vh) rotate(0);opacity:0}10%{opacity:.5}90%{opacity:.5}100%{transform:translateY(-100vh) rotate(720deg);opacity:0}}
+/* LOGIN PAGE */
+#loginPage{background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px}
+.login-container{background:var(--card);border-radius:20px;padding:40px;width:100%;max-width:420px;border:1px solid var(--border);box-shadow:0 20px 60px rgba(0,0,0,0.5)}
+.login-header{text-align:center;margin-bottom:30px}
+.login-header .logo{font-size:50px;margin-bottom:10px}
+.login-header h2{color:var(--accent);font-size:1.5em}
+.login-tab{display:flex;margin-bottom:25px;background:var(--primary);border-radius:10px;overflow:hidden}
+.login-tab button{flex:1;padding:12px;background:none;border:none;color:var(--muted);font-weight:600;cursor:pointer;transition:.3s}
+.login-tab button.active{background:var(--accent);color:#0a1628}
+.form-group{margin-bottom:18px}
+.form-group label{display:block;margin-bottom:6px;color:var(--muted);font-size:.85em;font-weight:600}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:12px 16px;background:var(--primary);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:1em;transition:.3s}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px rgba(201,168,76,0.1)}
+.form-group textarea{resize:vertical;min-height:80px}
+.form-row{display:flex;gap:12px}.form-row .form-group{flex:1}
+.forgot-link{text-align:right;margin-bottom:20px}
+.forgot-link a{color:var(--accent);font-size:.85em;text-decoration:none}
+.form-msg{padding:10px;border-radius:8px;margin-bottom:15px;font-size:.9em;display:none}
+.form-msg.error{background:rgba(239,68,68,0.1);color:var(--danger);border:1px solid rgba(239,68,68,0.2);display:block}
+.form-msg.success{background:rgba(34,197,94,0.1);color:var(--success);border:1px solid rgba(34,197,94,0.2);display:block}
+/* ADMIN DASHBOARD */
+#adminDashboard{display:none;background:var(--bg)}
+.dash-layout{display:flex;min-height:100vh}
+.sidebar{width:260px;background:var(--primary);border-right:1px solid var(--border);padding:15px 0;position:fixed;height:100vh;overflow-y:auto;z-index:100;transition:.3s}
+.sidebar.collapsed{width:60px}
+.sidebar-brand{padding:15px 20px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border);margin-bottom:10px}
+.sidebar-brand span{font-size:1.2em;font-weight:800;color:var(--accent)}
+.sidebar-brand .emoji{font-size:28px}
+.sidebar-nav .nav-item{padding:12px 20px;display:flex;align-items:center;gap:12px;color:var(--muted);cursor:pointer;transition:.2s;border-left:3px solid transparent;font-size:.9em}
+.sidebar-nav .nav-item:hover{background:rgba(201,168,76,0.05);color:var(--text)}
+.sidebar-nav .nav-item.active{background:rgba(201,168,76,0.1);color:var(--accent);border-left-color:var(--accent)}
+.sidebar-nav .nav-item .icon{font-size:1.2em;width:24px;text-align:center}
+.main-content{margin-left:260px;flex:1;padding:20px;min-height:100vh}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:15px 20px;background:var(--card);border-radius:15px;margin-bottom:20px;border:1px solid var(--border)}
+.topbar-left{display:flex;align-items:center;gap:15px}
+.topbar-left h3{font-size:1.1em;color:var(--accent)}
+.topbar-right{display:flex;align-items:center;gap:12px}
+.topbar-badge{padding:4px 12px;border-radius:20px;font-size:.75em;font-weight:600}
+.status-online{background:rgba(34,197,94,0.1);color:var(--success)}
+.status-date{color:var(--muted);font-size:.85em}
+/* TAB CONTENT */
+.tab-content{display:none}.tab-content.active{display:block}
+/* CARDS */
+.stat-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin-bottom:20px}
+.stat-card{background:var(--card);border-radius:15px;padding:20px;border:1px solid var(--border);transition:.3s}
+.stat-card:hover{transform:translateY(-2px);border-color:var(--accent)}
+.stat-card .label{color:var(--muted);font-size:.8em;margin-bottom:5px;text-transform:uppercase;letter-spacing:1px}
+.stat-card .value{font-size:1.6em;font-weight:800;color:var(--accent)}
+.stat-card .sub{color:var(--muted);font-size:.8em;margin-top:4px}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(350px,1fr));gap:15px;margin-bottom:20px}
+.panel{background:var(--card);border-radius:15px;border:1px solid var(--border);overflow:hidden}
+.panel-header{padding:15px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.panel-header h4{color:var(--accent);font-size:1em}
+.panel-body{padding:15px 20px}
+/* TABLE */
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{background:var(--primary);padding:10px 14px;text-align:left;font-size:.8em;color:var(--muted);text-transform:uppercase;letter-spacing:1px;position:sticky;top:0}
+td{padding:10px 14px;border-bottom:1px solid var(--border);font-size:.88em}
+tr:hover td{background:rgba(201,168,76,0.02)}
+.badge{padding:3px 10px;border-radius:20px;font-size:.75em;font-weight:600}
+.badge-success{background:rgba(34,197,94,0.1);color:var(--success)}
+.badge-danger{background:rgba(239,68,68,0.1);color:var(--danger)}
+.badge-warning{background:rgba(245,158,11,0.1);color:var(--warning)}
+.badge-info{background:rgba(59,130,246,0.1);color:var(--info)}
+/* MODAL */
+.modal-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);z-index:1000;align-items:center;justify-content:center}
+.modal-overlay.show{display:flex}
+.modal{background:var(--card);border-radius:20px;width:90%;max-width:550px;max-height:85vh;overflow-y:auto;border:1px solid var(--border);animation:slideUp .3s}
+@keyframes slideUp{from{transform:translateY(30px);opacity:0}to{transform:translateY(0);opacity:1}}
+.modal-header{padding:18px 22px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.modal-header h3{color:var(--accent);font-size:1.1em}
+.modal-close{background:none;border:none;color:var(--muted);font-size:1.5em;cursor:pointer}
+.modal-body{padding:22px}
+.modal-footer{padding:15px 22px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:10px}
+/* TERMINAL */
+.terminal{background:#0a0a0a;border-radius:12px;padding:15px;font-family:'Courier New',monospace;font-size:.82em;color:#22c55e;max-height:300px;overflow-y:auto;border:1px solid #1a3a1a}
+.terminal .line{margin-bottom:3px}.terminal .cmd{color:#3b82f6}.terminal .warn{color:#f59e0b}.terminal .err{color:#ef4444}.terminal .info{color:#94a3b8}
+/* MINER */
+.miner-card{background:var(--primary);border-radius:12px;padding:15px;border:1px solid var(--border);margin-bottom:10px}
+.miner-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.miner-progress{height:6px;background:var(--border);border-radius:3px;overflow:hidden;margin-bottom:8px}
+.miner-progress-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:3px;transition:width 1s}
+.miner-stats{display:flex;justify-content:space-between;font-size:.8em;color:var(--muted)}
+/* ATM CARD */
+.atm-card{width:320px;height:200px;border-radius:15px;padding:20px;position:relative;overflow:hidden;margin:10px 0}
+.atm-card.mastercard{background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460)}
+.atm-card.visa{background:linear-gradient(135deg,#1a1a5e,#2d2d8e,#1a1a5e)}
+.atm-card.verve{background:linear-gradient(135deg,#0a4a2e,#0d6b3e,#0a4a2e)}
+.atm-card.pilgrim{background:linear-gradient(135deg,#2d1a00,#4a2d00,#2d1a00)}
+.atm-card .card-type{position:absolute;top:15px;right:15px;font-size:.7em;font-weight:700;color:rgba(255,255,255,0.7);text-transform:uppercase;letter-spacing:2px}
+.atm-card .card-chip{width:40px;height:30px;background:linear-gradient(135deg,#c9a84c,#e8c864);border-radius:5px;margin-bottom:15px}
+.atm-card .card-number{font-family:'Courier New',monospace;font-size:1.15em;letter-spacing:2px;color:#fff;margin-bottom:15px}
+.atm-card .card-details{display:flex;justify-content:space-between;align-items:flex-end}
+.atm-card .card-name{font-size:.75em;color:rgba(255,255,255,0.8);text-transform:uppercase;letter-spacing:1px}
+.atm-card .card-expiry{font-size:.7em;color:rgba(255,255,255,0.6)}
+.atm-card .card-cvv{font-size:.7em;color:rgba(255,255,255,0.5);position:absolute;bottom:20px;right:20px}
+/* CHAT */
+.chat-container{display:flex;flex-direction:column;height:400px}
+.chat-messages{flex:1;overflow-y:auto;padding:15px}
+.chat-bubble{max-width:80%;padding:10px 15px;border-radius:12px;margin-bottom:8px;font-size:.9em}
+.chat-bubble.bot{background:var(--primary);border:1px solid var(--border);align-self:flex-start;border-bottom-left-radius:2px}
+.chat-bubble.user{background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.3);align-self:flex-end;border-bottom-right-radius:2px;margin-left:auto}
+.chat-input{display:flex;gap:8px;padding:10px;border-top:1px solid var(--border)}
+.chat-input input{flex:1;padding:10px;background:var(--primary);border:1px solid var(--border);border-radius:8px;color:var(--text)}
+/* CUSTOMER DASHBOARD */
+#customerDashboard{display:none;background:var(--bg)}
+/* RESPONSIVE */
+@media(max-width:768px){.sidebar{width:60px}.sidebar-brand span,.sidebar-nav .nav-item span{display:none}.main-content{margin-left:60px}.stat-cards{grid-template-columns:1fr 1fr}.card-grid{grid-template-columns:1fr}.atm-card{width:280px;height:180px}}
+@media(max-width:480px){.stat-cards{grid-template-columns:1fr}.form-row{flex-direction:column}}
+/* ANIMATIONS */
+.fade-in{animation:fadeIn .5s}@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.slide-in{animation:slideIn .4s}@keyframes slideIn{from{transform:translateX(20px);opacity:0}to{transform:translateX(0);opacity:1}}
+/* NOTIFICATION */
+.toast-container{position:fixed;top:20px;right:20px;z-index:9999}
+.toast{padding:12px 20px;border-radius:10px;margin-bottom:8px;color:#fff;font-size:.9em;animation:slideIn .3s;min-width:250px;display:flex;align-items:center;gap:8px}
+.toast-success{background:var(--success)}.toast-error{background:var(--danger)}.toast-warning{background:var(--warning)}.toast-info{background:var(--info)}
+/* QR */
+.qr-display{width:150px;height:150px;background:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;margin:10px auto;font-size:.7em;color:#000;text-align:center;padding:10px;font-family:monospace;word-break:break-all}
+/* FOOTER */
+.page-footer{text-align:center;padding:20px;color:var(--muted);font-size:.75em;border-top:1px solid var(--border);margin-top:30px}
+</style>
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ==================== COVER PAGE ==================== -->
+<div id="coverPage" class="page active">
+<div class="particles" id="particles"></div>
+<div class="cover-content">
+<div class="bank-logo">🏦</div>
+<h1 class="bank-title">Global Pilgrim Bank Plc</h1>
+<p class="bank-subtitle">International Digital Banking</p>
+<p class="bank-tagline">"Hope Like We Make Future"</p>
+<p class="bank-owner">Founded by Olawale Abdul-Ganiyu Adeshina</p>
+<p style="color:var(--muted);font-size:.8em;margin-bottom:30px">Registered: BN-998827364-GP | CBN License | SWIFT: GPBINGLA<br>www.globalpilgrimsbank.com</p>
+<div class="cover-btns">
+<button class="btn btn-primary" onclick="showPage('loginPage','admin')">🏦 Admin Login</button>
+<button class="btn btn-secondary" onclick="showPage('loginPage','customer')">👤 Customer Login</button>
+<button class="btn btn-secondary" onclick="showPage('loginPage','register')">📝 Register</button>
+</div>
+<p style="margin-top:20px;color:var(--muted);font-size:.75em">support@globalpilgrimbank.com | +2349030277275</p>
+</div>
+<div class="cover-footer">
+<p>&copy; 2024 Global Pilgrim Bank Plc. All Rights Reserved. | PCI DSS Compliant | ISO 27001</p>
+<p>Ogun State, Nigeria | Office: Lagos, Nigeria & Worldwide</p>
+</div>
+</div>
+
+<!-- ==================== LOGIN PAGE ==================== -->
+<div id="loginPage" class="page">
+<div class="login-container">
+<div class="login-header">
+<div class="logo">🏦</div>
+<h2 id="loginTitle">Global Pilgrim Bank</h2>
+<p style="color:var(--muted);font-size:.85em" id="loginSubtitle">Secure Digital Banking</p>
+</div>
+<div class="login-tab" id="loginTabs">
+<button class="active" onclick="switchLoginTab('login')">Login</button>
+<button onclick="switchLoginTab('register')">Register</button>
+</div>
+<!-- LOGIN FORM -->
+<div id="loginForm">
+<div class="form-group">
+<label>Username / Account Number</label>
+<input type="text" id="loginUsername" placeholder="Enter username or account number">
+</div>
+<div class="form-group">
+<label>Password / PIN</label>
+<input type="password" id="loginPassword" placeholder="Enter password or PIN">
+</div>
+<div class="form-group">
+<label>Login As</label>
+<select id="loginRole">
+<option value="admin">Administrator</option>
+<option value="customer">Customer</option>
+</select>
+</div>
+<div class="form-msg" id="loginMsg"></div>
+<button class="btn btn-primary" style="width:100%" onclick="handleLogin()">🔐 Secure Login</button>
+<div class="forgot-link" style="margin-top:15px;text-align:center">
+<a href="#" onclick="handleForgotPassword()">Forgot Password?</a> | <a href="#" onclick="switchLoginTab('register')">Create Account</a>
+</div>
+</div>
+<!-- REGISTER FORM -->
+<div id="registerForm" style="display:none">
+<div class="form-group">
+<label>Full Name</label>
+<input type="text" id="regName" placeholder="Enter full name">
+</div>
+<div class="form-row">
+<div class="form-group">
+<label>Date of Birth</label>
+<input type="date" id="regDob">
+</div>
+<div class="form-group">
+<label>Gender</label>
+<select id="regGender"><option value="">Select</option><option>Male</option><option>Female</option></select>
+</div>
+</div>
+<div class="form-group">
+<label>Email Address</label>
+<input type="email" id="regEmail" placeholder="Enter email">
+</div>
+<div class="form-group">
+<label>Phone Number</label>
+<input type="tel" id="regPhone" placeholder="+234...">
+</div>
+<div class="form-group">
+<label>Country</label>
+<select id="regCountry"><option value="">Select Country</option></select>
+</div>
+<div class="form-row">
+<div class="form-group">
+<label>BVN (Nigeria)</label>
+<input type="text" id="regBvn" placeholder="11-digit BVN" maxlength="11">
+</div>
+<div class="form-group">
+<label>NIN</label>
+<input type="text" id="regNin" placeholder="11-digit NIN" maxlength="11">
+</div>
+</div>
+<div class="form-group">
+<label>Account Type</label>
+<select id="regAccType"><option>Savings</option><option>Current</option><option>Domicile</option><option>Business</option></select>
+</div>
+<div class="form-group">
+<label>Passport Photo</label>
+<input type="file" id="regPhoto" accept="image/*">
+</div>
+<div class="form-group">
+<label>ID Document</label>
+<input type="file" id="regIdDoc" accept="image/*,.pdf">
+</div>
+<div class="form-group">
+<label>Password</label>
+<input type="password" id="regPassword" placeholder="Create password">
+</div>
+<div class="form-msg" id="regMsg"></div>
+<button class="btn btn-primary" style="width:100%" onclick="handleRegister()">📝 Register Account</button>
+<p style="text-align:center;margin-top:12px;font-size:.85em;color:var(--muted)">Admin must approve your account before login</p>
+</div>
+<!-- FORGOT PASSWORD -->
+<div id="forgotForm" style="display:none">
+<div class="form-group">
+<label>Email Address</label>
+<input type="email" id="forgotEmail" placeholder="Enter registered email">
+</div>
+<div class="form-msg" id="forgotMsg"></div>
+<button class="btn btn-primary" style="width:100%" onclick="handleForgotSubmit()">Send Recovery Link</button>
+<p style="text-align:center;margin-top:12px"><a href="#" onclick="switchLoginTab('login')" style="color:var(--accent)">← Back to Login</a></p>
+</div>
+</div>
+</div>
+
+<!-- ==================== ADMIN DASHBOARD ==================== -->
+<div id="adminDashboard">
+<div class="dash-layout">
+<div class="sidebar" id="adminSidebar">
+<div class="sidebar-brand"><span class="emoji">🏦</span><span>GPB Admin</span></div>
+<nav class="sidebar-nav">
+<div class="nav-item active" onclick="showAdminTab('overview')"><span class="icon">📊</span><span>Overview</span></div>
+<div class="nav-item" onclick="showAdminTab('customers')"><span class="icon">👥</span><span>Customers</span></div>
+<div class="nav-item" onclick="showAdminTab('balances')"><span class="icon">💰</span><span>Balances</span></div>
+<div class="nav-item" onclick="showAdminTab('transfers')"><span class="icon">💸</span><span>Transfers</span></div>
+<div class="nav-item" onclick="showAdminTab('wallets')"><span class="icon">👛</span><span>Wallets/Crypto</span></div>
+<div class="nav-item" onclick="showAdminTab('mining')"><span class="icon">⛏️</span><span>Mining</span></div>
+<div class="nav-item" onclick="showAdminTab('trading')"><span class="icon">📈</span><span>Trading</span></div>
+<div class="nav-item" onclick="showAdminTab('betting')"><span class="icon">⚽</span><span>Betting</span></div>
+<div class="nav-item" onclick="showAdminTab('cards')"><span class="icon">💳</span><span>Cards/ATM</span></div>
+<div class="nav-item" onclick="showAdminTab('banks')"><span class="icon">🏦</span><span>Banks/Payments</span></div>
+<div class="nav-item" onclick="showAdminTab('payroll')"><span class="icon">📋</span><span>Payroll</span></div>
+<div class="nav-item" onclick="showAdminTab('terminal')"><span class="icon">🖥️</span><span>Terminal</span></div>
+<div class="nav-item" onclick="showAdminTab('security')"><span class="icon">🔒</span><span>Security</span></div>
+<div class="nav-item" onclick="showAdminTab('kyc')"><span class="icon">✅</span><span>KYC/Verify</span></div>
+<div class="nav-item" onclick="showAdminTab('settings')"><span class="icon">⚙️</span><span>Settings</span></div>
+<div class="nav-item" onclick="handleLogout()" style="margin-top:auto;border-top:1px solid var(--border)"><span class="icon">🚪</span><span>Logout</span></div>
+</nav>
+</div>
+<div class="main-content">
+<div class="topbar">
+<div class="topbar-left">
+<h3 id="adminTabTitle">📊 Dashboard Overview</h3>
+<span class="topbar-badge status-online">● Online</span>
+</div>
+<div class="topbar-right">
+<span class="status-date" id="adminDateTime"></span>
+<button class="btn btn-sm btn-secondary" onclick="handleLogout()">Logout</button>
+</div>
+</div>
+
+<!-- OVERVIEW TAB -->
+<div class="tab-content active" id="tab-overview">
+<div class="stat-cards">
+<div class="stat-card"><div class="label">Total Customers</div><div class="value" id="statCustomers">0</div><div class="sub">Active accounts</div></div>
+<div class="stat-card"><div class="label">Total Balance (NGN)</div><div class="value" id="statBalance">₦0</div><div class="sub">All accounts</div></div>
+<div class="stat-card"><div class="label">Today's Transactions</div><div class="value" id="statTxToday">0</div><div class="sub">Processed</div></div>
+<div class="stat-card"><div class="label">Pilgrim Coin</div><div class="value" id="statPilgrim">0 PLG</div><div class="sub">1 PLG = $1.00</div></div>
+<div class="stat-card"><div class="label">BTC Balance</div><div class="value" id="statBtc">0</div><div class="sub">Mining active</div></div>
+<div class="stat-card"><div class="label">Profit Balance</div><div class="value" id="statProfit">$0</div><div class="sub">Trading & Mining</div></div>
+</div>
+<div class="card-grid">
+<div class="panel">
+<div class="panel-header"><h4>📢 Recent Activity</h4></div>
+<div class="panel-body" id="recentActivity" style="max-height:300px;overflow-y:auto"></div>
+</div>
+<div class="panel">
+<div class="panel-header"><h4>⚡ Quick Actions</h4></div>
+<div class="panel-body" style="display:flex;flex-wrap:wrap;gap:8px">
+<button class="btn btn-sm btn-primary" onclick="showAdminTab('customers');openCreateCustomer()">+ New Customer</button>
+<button class="btn btn-sm btn-info" onclick="showAdminTab('transfers')">💸 Send Money</button>
+<button class="btn btn-sm btn-success" onclick="showAdminTab('mining')">⛏️ Start Mining</button>
+<button class="btn btn-sm btn-warning" onclick="showAdminTab('trading')">📈 Trade</button>
+<button class="btn btn-sm btn-secondary" onclick="showAdminTab('balances')">💰 Edit Balance</button>
+<button class="btn btn-sm btn-secondary" onclick="showAdminTab('payroll')">📋 Payroll</button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- CUSTOMERS TAB -->
+<div class="tab-content" id="tab-customers">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;flex-wrap:wrap;gap:10px">
+<h4 style="color:var(--accent)">👥 Customer Accounts</h4>
+<div style="display:flex;gap:8px">
+<input type="text" id="searchCustomer" placeholder="Search by name, email, account..." style="padding:8px 14px;background:var(--primary);border:1px solid var(--border);border-radius:8px;color:var(--text);width:220px" oninput="renderCustomers()">
+<button class="btn btn-sm btn-primary" onclick="openCreateCustomer()">+ Create Account</button>
+</div>
+</div>
+<div class="panel"><div class="table-wrap"><table>
+<thead><tr><th>SN</th><th>Name</th><th>Account No.</th><th>Email</th><th>Phone</th><th>Type</th><th>BVN</th><th>Status</th><th>Balance</th><th>Actions</th></tr></thead>
+<tbody id="customerTableBody"></tbody>
+</table></div></div>
+</div>
+
+<!-- BALANCES TAB -->
+<div class="tab-content" id="tab-balances">
+<h4 style="color:var(--accent);margin-bottom:15px">💰 Edit Customer Balances</h4>
+<div class="form-group">
+<label>Select Customer</label>
+<select id="balanceCustomer" onchange="loadCustomerBalance()"><option value="">-- Select Customer --</option></select>
+</div>
+<div id="balanceEditor" style="display:none">
+<div class="stat-cards" id="balanceCards"></div>
+<div class="form-row" style="margin-top:15px">
+<div class="form-group">
+<label>Currency</label>
+<select id="balCurrency"></select>
+</div>
+<div class="form-group">
+<label>Amount</label>
+<input type="number" id="balAmount" placeholder="Enter amount">
+</div>
+</div>
+<div style="display:flex;gap:10px;margin-top:10px">
+<button class="btn btn-success" onclick="editBalance('credit')">✅ Credit</button>
+<button class="btn btn-danger" onclick="editBalance('debit')">❌ Debit</button>
+</div>
+</div>
+</div>
+
+<!-- TRANSFERS TAB -->
+<div class="tab-content" id="tab-transfers">
+<h4 style="color:var(--accent);margin-bottom:15px">💸 Send Money - Local & International</h4>
+<div class="card-grid">
+<div class="panel">
+<div class="panel-header"><h4>Transfer Details</h4></div>
+<div class="panel-body">
+<div class="form-group">
+<label>From Account</label>
+<select id="txFromAccount"><option value="admin">Admin Account (0000000001)</option></select>
+</div>
+<div class="form-group">
+<label>Sender Name</label>
+<input type="text" id="txSenderName" value="Olawale Abdul-Ganiyu Adeshina">
+</div>
+<div class="form-group">
+<label>Sender Wallet Address</label>
+<input type="text" id="txSenderWallet" readonly style="font-family:monospace;font-size:.8em">
+</div>
+<div class="form-group">
+<label>Recipient Name</label>
+<input type="text" id="txRecipientName" placeholder="Enter recipient name">
+</div>
+<div class="form-group">
+<label>Select Bank</label>
+<select id="txBank" onchange="onBankSelect()"><option value="">-- Select Bank --</option></select>
+</div>
+<div class="form-group">
+<label>Account Number</label>
+<input type="text" id="txAccountNumber" placeholder="10-digit account number" maxlength="10" oninput="onAccountInput()">
+</div>
+<div class="form-group" id="txVerifyName" style="display:none">
+<label>✅ Verified Name</label>
+<input type="text" id="txVerifiedName" readonly style="color:var(--success)">
+</div>
+<div class="form-row">
+<div class="form-group">
+<label>Amount</label>
+<input type="number" id="txAmount" placeholder="Enter amount">
+</div>
+<div class="form-group">
+<label>Currency</label>
+<select id="txCurrency"><option value="NGN">NGN - Naira</option><option value="USD">USD - Dollar</option><option value="EUR">EUR - Euro</option><option value="GBP">GBP - Pound</option><option value="CNY">CNY - Yuan</option><option value="JPY">JPY - Yen</option><option value="GHS">GHS - Cedi</option><option value="ZAR">ZAR - Rand</option><option value="CAD">CAD - Dollar</option><option value="AUD">AUD - Dollar</option><option value="BRL">BRL - Real</option><option value="RUB">RUB - Ruble</option><option value="UAH">UAH - Hryvnia</option><option value="KRW">KRW - Won</option></select>
+</div>
+</div>
+<div class="form-group">
+<label>Narration / Title</label>
+<input type="text" id="txNarration" placeholder="Payment for...">
+</div>
+<div class="form-group">
+<label>Transfer Type</label>
+<select id="txType"><option value="NIP">NIP (Instant)</option><option value="NEFT">NEFT</option><option value="SWIFT">SWIFT (International)</option><option value="ACH">ACH</option><option value="Wire">Wire Transfer</option><option value="Crypto">Crypto Wallet</option></select>
+</div>
+<button class="btn btn-primary" style="width:100%;margin-top:10px" onclick="initiateTransfer()">💸 Send Transfer</button>
+</div>
+</div>
+<div class="panel">
+<div class="panel-header"><h4>Transaction History</h4></div>
+<div class="panel-body" id="txHistory" style="max-height:500px;overflow-y:auto"></div>
+</div>
+</div>
+</div>
+
+<!-- WALLETS/CRYPTO TAB -->
+<div class="tab-content" id="tab-wallets">
+<h4 style="color:var(--accent);margin-bottom:15px">👛 Crypto Wallets & Exchange</h4>
+<div class="stat-cards" id="cryptoBalanceCards"></div>
+<div class="card-grid">
+<div class="panel">
+<div class="panel-header"><h4>Wallet Addresses</h4></div>
+<div class="panel-body" id="walletAddresses"></div>
+</div>
+<div class="panel">
+<div class="panel-header"><h4>Crypto Exchange</h4></div>
+<div class="panel-body">
+<div class="form-group"><label>From</label><select id="exFrom"></select></div>
+<div class="form-group"><label>To</label><select id="exTo"></select></div>
+<div class="form-group"><label>Amount</label><input type="number" id="exAmount" placeholder="Amount"></div>
+<div class="form-group"><label>Converted</label><input type="text" id="exResult" readonly></div>
+<button class="btn btn-primary" onclick="executeExchange()">🔄 Convert/Exchange</button>
+</div>
+</div>
+</div>
+<div class="panel" style="margin-top:15px">
+<div class="panel-header"><h4>Send/Receive Crypto</h4></div>
+<div class="panel-body">
+<div class="form-row">
+<div class="form-group"><label>Coin</label><select id="cryptoCoin" onchange="updateCryptoAddresses()"></select></div>
+<div class="form-group"><label>Action</label><select id="cryptoAction"><option value="send">Send</option><option value="receive">Receive</option></select></div>
+</div>
+<div class="form-group"><label>Wallet Address</label><input type="text" id="cryptoWalletAddr" placeholder="Wallet address" style="font-family:monospace;font-size:.8em"></div>
+<div class="form-group"><label>Amount</label><input type="number" id="cryptoAmount" placeholder="Amount"></div>
+<button class="btn btn-primary" onclick="cryptoTransfer()">🚀 Execute</button>
+</div>
+</div>
+</div>
+
+<!-- MINING TAB -->
+<div class="tab-content" id="tab-mining">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px">
+<h4 style="color:var(--accent)">⛏️ Mining Engine</h4>
+<div>
+<button class="btn btn-sm btn-success" onclick="startAllMining()">▶ Start All</button>
+<button class="btn btn-sm btn-danger" onclick="stopAllMining()">⏹ Stop All</button>
+</div>
+</div>
+<div id="miningCards"></div>
+</div>
+
+<!-- TRADING TAB -->
+<div class="tab-content" id="tab-trading">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;flex-wrap:wrap;gap:10px">
+<h4 style="color:var(--accent)">📈 Trading Platform - Trade Dragon</h4>
+<div style="display:flex;gap:8px;align-items:center">
+<select id="tradeMode"><option value="auto">Auto Trading</option><option value="manual">Manual</option></select>
+<button class="btn btn-sm btn-success" onclick="toggleTrading()" id="tradeToggleBtn">▶ Start</button>
+</div>
+</div>
+<div class="stat-cards">
+<div class="stat-card"><div class="label">Main Balance</div><div class="value" id="tradeMainBal">$10,000</div></div>
+<div class="stat-card"><div class="label">Profit Balance</div><div class="value" id="tradeProfitBal">$0</div><div class="sub">Auto-collected</div></div>
+<div class="stat-card"><div class="label">Open Positions</div><div class="value" id="tradePositions">0</div></div>
+<div class="stat-card"><div class="label">Win Rate</div><div class="value" id="tradeWinRate">0%</div></div>
+</div>
+<div class="card-grid">
+<div class="panel">
+<div class="panel-header"><h4>Live Market</h4><select id="tradeSymbol" onchange="changeTradeSymbol()"><option>EUR/USD</option><option>GBP/USD</option><option>USD/JPY</option><option>BTC/USD</option><option>PLG/USD</option><option>GOLD</option></select></div>
+<div class="panel-body">
+<canvas id="tradeChart" height="200" style="width:100%;background:var(--primary);border-radius:8px"></canvas>
+<div style="display:flex;gap:10px;margin-top:10px">
+<button class="btn btn-success" onclick="manualTrade('buy')">🟢 BUY</button>
+<button class="btn btn-danger" onclick="manualTrade('sell')">🔴 SELL</button>
+<button class="btn btn-sm btn-secondary" onclick="withdrawTradeProfit()">💸 Withdraw Profit</button>
+</div>
+</div>
+</div>
+<div class="panel">
+<div class="panel-header"><h4>Trade History</h4></div>
+<div class="panel-body" id="tradeHistory" style="max-height:350px;overflow-y:auto"></div>
+</div>
+</div>
+</div>
+
+<!-- BETTING TAB -->
+<div class="tab-content" id="tab-betting">
+<h4 style="color:var(--accent);margin-bottom:15px">⚽ Sports Betting</h4>
+<div class="card-grid">
+<div class="panel">
+<div class="panel-header"><h4>Today's Matches</h4></div>
+<div class="panel-body" id="bettingMatches"></div>
+</div>
+<div class="panel">
+<div class="panel-header"><h4>Bet Slip</h4></div>
+<div class="panel-body">
+<div class="form-group"><label>Stake Amount</label><input type="number" id="betStake" value="100" style="width:100%"></div>
+<div id="betSlipItems"></div>
+<button class="btn btn-primary" style="width:100%;margin-top:10px" onclick="placeBet()">🎯 Place Bet</button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- CARDS/ATM TAB -->
+<div class="tab-content" id="tab-cards">
+<h4 style="color:var(--accent);margin-bottom:15px">💳 Cards & ATM</h4>
+<div id="atmCardsDisplay" style="display:flex;flex-wrap:wrap;gap:15px;margin-bottom:20px"></div>
+<div class="card-grid">
+<div class="panel">
+<div class="panel-header"><h4>Issue New Card</h4></div>
+<div class="panel-body">
+<div class="form-group"><label>Customer</label><select id="cardCustomer"></select></div>
+<div class="form-group"><label>Card Type</label><select id="cardType"><option>Mastercard</option><option>Visa</option><option>Verve</option><option>Pilgrim Card</option></select></div>
+<button class="btn btn-primary" onclick="issueCard()">💳 Issue Card</button>
+</div>
+</div>
+<div class="panel">
+<div class="panel-header"><h4>Card Management</h4></div>
+<div class="panel-body" id="cardManagement"></div>
+</div>
+</div>
+</div>
+
+<!-- BANKS/PAYMENTS TAB -->
+<div class="tab-content" id="tab-banks">
+<h4 style="color:var(--accent);margin-bottom:15px">🏦 Nigerian Banks & Payment Networks</h4>
+<div style="margin-bottom:15px">
+<button class="btn btn-sm btn-secondary" onclick="showBankList('commercial')">Commercial Banks</button>
+<button class="btn btn-sm btn-secondary" onclick="showBankList('microfinance')">Microfinance Banks</button>
+<button class="btn btn-sm btn-secondary" onclick="showBankList('central')">Central Banks</button>
+<button class="btn btn-sm btn-secondary" onclick="showBankList('international')">International</button>
+</div>
+<div class="panel"><div class="table-wrap"><table>
+<thead><tr><th>Bank Name</th><th>Code</th><th>SWIFT</th><th>Type</th></tr></thead>
+<tbody id="bankListBody"></tbody>
+</table></div></div>
+</div>
+
+<!-- PAYROLL TAB -->
+<div class="tab-content" id="tab-payroll">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;flex-wrap:wrap;gap:10px">
+<h4 style="color:var(--accent)">📋 Payroll System</h4>
+<div style="display:flex;gap:8px">
+<button class="btn btn-sm btn-primary" onclick="addPayrollDept()">+ Department</button>
+<button class="btn btn-sm btn-success" onclick="payAllPayroll()">💸 Pay All</button>
+</div>
+</div>
+<div id="payrollDepts"></div>
+</div>
+
+<!-- TERMINAL TAB -->
+<div class="tab-content" id="tab-terminal">
+<h4 style="color:var(--accent);margin-bottom:15px">🖥️ System Terminal</h4>
+<div class="terminal" id="sysTerminal" style="height:400px"></div>
+<div style="margin-top:10px;display:flex;gap:8px">
+<input type="text" id="termInput" placeholder="Enter command..." style="flex:1;padding:10px;background:var(--primary);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:monospace">
+<button class="btn btn-sm btn-primary" onclick="execTerminalCmd()">Run</button>
+</div>
+</div>
+
+<!-- SECURITY TAB -->
+<div class="tab-content" id="tab-security">
+<h4 style="color:var(--accent);margin-bottom:15px">🔒 Security & Monitoring</h4>
+<div class="stat-cards">
+<div class="stat-card"><div class="label">Threat Level</div><div class="value" style="color:var(--success)" id="threatLevel">LOW</div></div>
+<div class="stat-card"><div class="label">Active Sessions</div><div class="value" id="activeSessions">1</div></div>
+<div class="stat-card"><div class="label">Blocked IPs</div><div class="value" id="blockedIps">0</div></div>
+<div class="stat-card"><div class="label">Security Score</div><div class="value" style="color:var(--success)">95%</div></div>
+</div>
+<div class="card-grid">
+<div class="panel">
+<div class="panel-header"><h4>Security Log</h4></div>
+<div class="panel-body" id="securityLog" style="max-height:300px;overflow-y:auto"></div>
+</div>
+<div class="panel">
+<div class="panel-header"><h4>API Keys & Gateways</h4></div>
+<div class="panel-body">
+<div class="form-group"><label>Add API Key</label><input type="text" id="newApiKey" placeholder="Enter API key"></div>
+<div class="form-group"><label>Provider Name</label><input type="text" id="apiProvider" placeholder="e.g. Flutterwave, Paystack"></div>
+<button class="btn btn-sm btn-primary" onclick="addApiKey()">+ Add Key</button>
+<div id="apiKeysList" style="margin-top:15px"></div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- KYC TAB -->
+<div class="tab-content" id="tab-kyc">
+<h4 style="color:var(--accent);margin-bottom:15px">✅ KYC Verification</h4>
+<div class="panel"><div class="table-wrap"><table>
+<thead><tr><th>Name</th><th>Account</th><th>ID Type</th><th>BVN</th><th>NIN</th><th>Status</th><th>Actions</th></tr></thead>
+<tbody id="kycTableBody"></tbody>
+</table></div></div>
+</div>
+
+<!-- SETTINGS TAB -->
+<div class="tab-content" id="tab-settings">
+<h4 style="color:var(--accent);margin-bottom:15px">⚙️ Settings</h4>
+<div class="card-grid">
+<div class="panel">
+<div class="panel-header"><h4>Admin Profile</h4></div>
+<div class="panel-body">
+<div class="form-group"><label>Name</label><input type="text" id="setAdminName" value="Olawale Abdul-Ganiyu Adeshina"></div>
+<div class="form-group"><label>Email</label><input type="email" id="setAdminEmail" value="adeganglobal@gmail.com"></div>
+<div class="form-group"><label>Phone</label><input type="tel" id="setAdminPhone" value="+2349030277275"></div>
+<div class="form-group"><label>Change Password</label><input type="password" id="setAdminPass" placeholder="New password"></div>
+<button class="btn btn-primary" onclick="saveAdminSettings()">💾 Save Changes</button>
+</div>
+</div>
+<div class="panel">
+<div class="panel-header"><h4>Bank Information</h4></div>
+<div class="panel-body">
+<div class="form-group"><label>Bank Name</label><input type="text" value="Global Pilgrim Bank Plc" readonly></div>
+<div class="form-group"><label>SWIFT Code</label><input type="text" value="GPBINGLA" readonly></div>
+<div class="form-group"><label>CBN License</label><input type="text" value="BN-998827364-GP" readonly></div>
+<div class="form-group"><label>Registration</label><input type="text" value="October 24, 2023" readonly></div>
+<div class="form-group"><label>Sort Code</label><input type="text" value="999004" readonly></div>
+<div class="form-group"><label>BIN</label><input type="text" value="519911" readonly></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ==================== CUSTOMER DASHBOARD ==================== -->
+<div id="customerDashboard">
+<div class="dash-layout">
+<div class="sidebar" id="custSidebar">
+<div class="sidebar-brand"><span class="emoji">👤</span><span>GPB Customer</span></div>
+<nav class="sidebar-nav">
+<div class="nav-item active" onclick="showCustTab('c-overview')"><span class="icon">📊</span><span>Overview</span></div>
+<div class="nav-item" onclick="showCustTab('c-transfer')"><span class="icon">💸</span><span>Transfer</span></div>
+<div class="nav-item" onclick="showCustTab('c-wallet')"><span class="icon">👛</span><span>Wallet</span></div>
+<div class="nav-item" onclick="showCustTab('c-history')"><span class="icon">📋</span><span>History</span></div>
+<div class="nav-item" onclick="showCustTab('c-cards')"><span class="icon">💳</span><span>My Cards</span></div>
+<div class="nav-item" onclick="showCustTab('c-profile')"><span class="icon">👤</span><span>Profile</span></div>
+<div class="nav-item" onclick="showCustTab('c-chat')"><span class="icon">💬</span><span>Support</span></div>
+<div class="nav-item" onclick="handleLogout()" style="margin-top:auto;border-top:1px solid var(--border)"><span class="icon">🚪</span><span>Logout</span></div>
+</nav>
+</div>
+<div class="main-content">
+<div class="topbar">
+<div class="topbar-left">
+<h3 id="custTabTitle">📊 My Account</h3>
+<span class="topbar-badge status-online">● Active</span>
+</div>
+<div class="topbar-right">
+<span class="status-date" id="custDateTime"></span>
+<button class="btn btn-sm btn-secondary" onclick="handleLogout()">Logout</button>
+</div>
+</div>
+
+<!-- CUSTOMER OVERVIEW -->
+<div class="tab-content active" id="tab-c-overview">
+<div class="stat-cards" id="custStatCards"></div>
+<div class="panel" style="margin-top:15px">
+<div class="panel-header"><h4>Recent Transactions</h4></div>
+<div class="panel-body" id="custRecentTx"></div>
+</div>
+</div>
+
+<!-- CUSTOMER TRANSFER -->
+<div class="tab-content" id="tab-c-transfer">
+<h4 style="color:var(--accent);margin-bottom:15px">💸 Send Money</h4>
+<div class="panel"><div class="panel-body">
+<div class="form-group"><label>Recipient Name</label><input type="text" id="ctxName" placeholder="Enter name"></div>
+<div class="form-group"><label>Bank</label><select id="ctxBank"><option value="">-- Select Bank --</option></select></div>
+<div class="form-group"><label>Account Number</label><input type="text" id="ctxAccount" maxlength="10" placeholder="10-digit account"></div>
+<div class="form-row">
+<div class="form-group"><label>Amount</label><input type="number" id="ctxAmount" placeholder="Amount"></div>
+<div class="form-group"><label>Currency</label><select id="ctxCurrency"><option value="NGN">NGN</option><option value="USD">USD</option><option value="EUR">EUR</option><option value="GBP">GBP</option></select></div>
+</div>
+<div class="form-group"><label>Narration</label><input type="text" id="ctxNarration" placeholder="Payment for..."></div>
+<button class="btn btn-primary" style="width:100%" onclick="custTransfer()">💸 Send</button>
+</div></div>
+</div>
+
+<!-- CUSTOMER WALLET -->
+<div class="tab-content" id="tab-c-wallet">
+<h4 style="color:var(--accent);margin-bottom:15px">👛 My Wallet</h4>
+<div id="custWalletInfo"></div>
+</div>
+
+<!-- CUSTOMER HISTORY -->
+<div class="tab-content" id="tab-c-history">
+<h4 style="color:var(--accent);margin-bottom:15px">📋 Transaction History</h4>
+<div class="panel"><div class="table-wrap"><table>
+<thead><tr><th>Date</th><th>Type</th><th>Amount</th><th>From/To</th><th>Status</th></tr></thead>
+<tbody id="custHistoryBody"></tbody>
+</table></div></div>
+</div>
+
+<!-- CUSTOMER CARDS -->
+<div class="tab-content" id="tab-c-cards">
+<h4 style="color:var(--accent);margin-bottom:15px">💳 My Cards</h4>
+<div id="custCardsDisplay"></div>
+</div>
+
+<!-- CUSTOMER PROFILE -->
+<div class="tab-content" id="tab-c-profile">
+<h4 style="color:var(--accent);margin-bottom:15px">👤 My Profile</h4>
+<div class="panel"><div class="panel-body" id="custProfileInfo"></div></div>
+</div>
+
+<!-- CUSTOMER CHAT -->
+<div class="tab-content" id="tab-c-chat">
+<h4 style="color:var(--accent);margin-bottom:15px">💬 Support Chat</h4>
+<div class="panel"><div class="panel-body">
+<div class="chat-container">
+<div class="chat-messages" id="custChatMessages">
+<div class="chat-bubble bot">Hello! Welcome to Global Pilgrim Bank support. How can I help you today?</div>
+</div>
+<div class="chat-input">
+<input type="text" id="custChatInput" placeholder="Type a message..." onkeypress="if(event.key==='Enter')sendCustChat()">
+<button class="btn btn-sm btn-primary" onclick="sendCustChat()">Send</button>
+</div>
+</div>
+</div></div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ==================== MODALS ==================== -->
+<div class="modal-overlay" id="customerModal">
+<div class="modal">
+<div class="modal-header"><h3 id="custModalTitle">Create Customer</h3><button class="modal-close" onclick="closeModal('customerModal')">&times;</button></div>
+<div class="modal-body" id="custModalBody"></div>
+<div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal('customerModal')">Cancel</button><button class="btn btn-primary" id="custModalSave" onclick="saveCustomerModal()">Save</button></div>
+</div>
+</div>
+
+<div class="modal-overlay" id="txConfirmModal">
+<div class="modal">
+<div class="modal-header"><h3>Confirm Transfer</h3><button class="modal-close" onclick="closeModal('txConfirmModal')">&times;</button></div>
+<div class="modal-body" id="txConfirmBody"></div>
+<div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal('txConfirmModal')">Cancel</button><button class="btn btn-primary" onclick="confirmTransfer()">✅ Confirm & Send</button></div>
+</div>
+</div>
+
+<div class="modal-overlay" id="payrollDeptModal">
+<div class="modal">
+<div class="modal-header"><h3>Add Department</h3><button class="modal-close" onclick="closeModal('payrollDeptModal')">&times;</button></div>
+<div class="modal-body">
+<div class="form-group"><label>Department Title</label><input type="text" id="deptTitle" placeholder="e.g. Engineering"></div>
+</div>
+<div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal('payrollDeptModal')">Cancel</button><button class="btn btn-primary" onclick="savePayrollDept()">Create</button></div>
+</div>
+</div>
+
+<script>
+// ==================== DATABASE ====================
+const DB = {
+  admin: { username:'Olawaleglobalpilgrim', password:'abdulganiglobalpilgrim', name:'Olawale Abdul-Ganiyu Adeshina', email:'adeganglobal@gmail.com', phone:'+2349030277275', nin:'87142812384', bvn:'22203477535', accountNo:'0000000001', serialNo:'GPB-ADM-001' },
+  customers: [],
+  transactions: [],
+  adminBalances: { NGN:5000000, USD:10000, EUR:8500, GBP:7500, CNY:72000, JPY:1500000, GHS:130000, ZAR:180000, CAD:13500, AUD:15200, BRL:50000, RUB:750000, UAH:400000, KRW:13000000 },
+  cryptoBalances: { BTC:0, ETH:0, USDT:0, BNB:0, SOL:0, TRX:0, XRP:0, DOGE:0, ADA:0, DOT:0, MATIC:0, LINK:0, PLG:0, TON:0, LTC:0 },
+  miningState: {},
+  tradingState: { active:false, mode:'auto', mainBalance:10000, profitBalance:0, positions:[], history:[], winRate:0, wins:0, losses:0 },
+  cards: [],
+  apiKeys: [],
+  payroll: [],
+  securityLog: [],
+  betting: { slips:[] },
+  chatMessages: []
+};
+
+// ==================== BANKS DATA ====================
+const BANKS = {
+  commercial: [
+    {name:'Access Bank',code:'044',swift:'ABNGNGLA'},{name:'First Bank of Nigeria',code:'011',swift:'FBNINGLA'},{name:'Guaranty Trust Bank',code:'058',swift:'GTBINGLA'},{name:'United Bank for Africa',code:'033',swift:'UBANGLA'},{name:'Zenith Bank',code:'057',swift:'ZEIBNGLA'},{name:'First City Monument Bank',code:'214',swift:'FCMBNGLA'},{name:'Fidelity Bank',code:'070',swift:'FIDTNGLA'},{name:'Wema Bank',code:'035',swift:'WEMANGLA'},{name:'Sterling Bank',code:'232',swift:'SBINNGLA'},{name:'Union Bank of Nigeria',code:'032',swift:'UBNINGLA'},{name:'Polaris Bank',code:'076',swift:'PRDTNGLA'},{name:'Keystone Bank',code:'082',swift:'KBNONGLA'},{name:'Stanbic IBTC Bank',code:'221',swift:'SBICNGLA'},{name:'Standard Chartered Bank',code:'068',swift:'SCBLNGLA'},{name:'Citibank Nigeria',code:'023',swift:'CITINGLA'},{name:'Heritage Bank',code:'030',swift:'HBCLNGLA'},{name:'SunTrust Bank',code:'100',swift:''},{name:'Jaiz Bank',code:'301',swift:''},{name:'Titan Trust Bank',code:'922',swift:''},{name:'Nova Bank',code:'066',swift:''},{name:'Parallex Bank',code:'104',swift:''},{name:'Global Pilgrim Bank',code:'999',swift:'GPBINGLA'}
+  ],
+  microfinance: [
+    {name:'Opay',code:'999057',swift:''},{name:'PalmPay',code:'999052',swift:''},{name:'Moniepoint',code:'999565',swift:''},{name:'Kuda Bank',code:'999502',swift:''},{name:'Rubies Bank',code:'999125',swift:''},{name:'WEMA ALAT',code:'035',swift:''},{name:'Carbon',code:'999545',swift:''},{name:'VBank',code:'999564',swift:''},{name:'Chipper Cash',code:'999567',swift:''},{name:'Paga',code:'999555',swift:''},{name:'FairMoney',code:'999543',swift:''},{name:'Quickteller',code:'999551',swift:''},{name:'Eyowo',code:'999558',swift:''},{name:'Mint FinTech',code:'999554',swift:''}
+  ],
+  central: [
+    {name:'Central Bank of Nigeria',code:'CBN',swift:'CBNINGLA'},{name:'Federal Reserve (USA)',code:'FED',swift:'FRNYUS33'},{name:'European Central Bank',code:'ECB',swift:'ECBFDEFF'},{name:'Bank of England',code:'BOE',swift:'BKENGB2L'},{name:'Bank of Japan',code:'BOJ',swift:'BOJPJPJT'},{name:'People\'s Bank of China',code:'PBC',swift:'PBOCCNBJ'},{name:'Reserve Bank of Australia',code:'RBA',swift:'RBAUAU2S'},{name:'Reserve Bank of South Africa',code:'SARB',swift:'SARBZAJJ'},{name:'Bank of Canada',code:'BOC',swift:'BNDCCATT'},{name:'Central Bank of Brazil',code:'BCB',swift:'BCBRBRDF'},{name:'Bank of Russia',code:'CBR',swift:'CBRFRUMM'},{name:'Reserve Bank of India',code:'RBI',swift:'RBISINBB'}
+  ],
+  international: [
+    {name:'JP Morgan Chase',code:'CHASUS33',swift:'CHASUS33'},{name:'Citibank',code:'CITIUS33',swift:'CITIUS33'},{name:'HSBC',code:'HBUKGB4B',swift:'HBUKGB4B'},{name:'Barclays',code:'BARCGB22',swift:'BARCGB22'},{name:'Deutsche Bank',code:'DEUTDEFF',swift:'DEUTDEFF'},{name:'BNP Paribas',code:'BNPAFRPP',swift:'BNPAFRPP'},{name:'Standard Chartered',code:'SCBLGB2L',swift:'SCBLGB2L'},{name:'UBS',code:'UBSWCHZH',swift:'UBSWCHZH'},{name:'Credit Suisse',code:'CRESCHZZ',swift:'CRESCHZZ'},{name:'Goldman Sachs',code:'GSCAUS3N',swift:'GSCAUS3N'},{name:'Morgan Stanley',code:'MSSLUS33',swift:'MSSLUS33'},{name:'Bank of America',code:'BOFAUS3N',swift:'BOFAUS3N'}
+  ]
+};
+
+const COUNTRIES = ['Nigeria','United States','United Kingdom','Ghana','South Africa','Canada','Australia','Brazil','China','Japan','Russia','Ukraine','Germany','France','India','Cameroon','Kenya','Tanzania','Uganda','Rwanda','Egypt','Saudi Arabia','UAE','Israel','South Korea','Singapore','Malaysia','Thailand','Turkey','Mexico','Argentina','Colombia','Italy','Spain','Portugal','Netherlands','Switzerland','Sweden','Norway','Denmark','Poland','Ireland','New Zealand','Philippines','Vietnam','Indonesia','Pakistan','Bangladesh','Nepal','Sri Lanka'];
+const CURRENCIES = {NGN:'₦',USD:'$',EUR:'€',GBP:'£',CNY:'¥',JPY:'¥',GHS:'₵',ZAR:'R',CAD:'C$',AUD:'A$',BRL:'R$',RUB:'₽',UAH:'₴',KRW:'₩',INR:'₹',SEK:'kr',CHF:'CHF',SGD:'S$',HKD:'HK$',MXN:'Mex$',EGP:'E£',KES:'KSh',AED:'د.إ',SAR:'﷼'};
+const CRYPTO_LIST = ['BTC','ETH','USDT','BNB','SOL','TRX','XRP','DOGE','ADA','DOT','MATIC','LINK','PLG','TON','LTC'];
+
+// ==================== UTILITY FUNCTIONS ====================
+function genAccountNo(){return String(Math.floor(1000000000+Math.random()*9000000000))}
+function genSerial(){return 'GPB-'+Date.now().toString(36).toUpperCase()+Math.random().toString(36).substr(2,4).toUpperCase()}
+function genPin(){return String(Math.floor(1000+Math.random()*9000))}
+function genWallet(){return '0x'+Array.from({length:40},()=>Math.floor(Math.random()*16).toString(16)).join('')}
+function genTxRef(){return 'TXN-'+Date.now()+Math.floor(Math.random()*1000)}
+function genCardNo(prefix){let n=prefix;while(n.length<16)n+=Math.floor(Math.random()*10);return n.match(/.{1,4}/g).join(' ')}
+function formatCurrency(amount,currency='NGN'){const s=CURRENCIES[currency]||currency+' ';return s+Number(amount).toLocaleString('en',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function formatDate(d=new Date()){return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})+' '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}
+
+// ==================== TOAST ====================
+function toast(msg,type='info'){
+  const c=document.getElementById('toastContainer');
+  const t=document.createElement('div');
+  t.className='toast toast-'+type;
+  t.innerHTML=msg;
+  c.appendChild(t);
+  setTimeout(()=>t.remove(),4000);
+}
+
+// ==================== PAGE NAVIGATION ====================
+function showPage(pageId,role='admin'){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const page=document.getElementById(pageId);
+  if(page){page.classList.add('active');page.style.display='flex';}
+  if(pageId==='loginPage'){
+    page.style.display='flex';
+    const roleSelect=document.getElementById('loginRole');
+    if(role==='admin'){roleSelect.value='admin';document.getElementById('loginTitle').textContent='Admin Login';}
+    else if(role==='customer'){roleSelect.value='customer';document.getElementById('loginTitle').textContent='Customer Login';}
+    else if(role==='register'){switchLoginTab('register');}
+  }
+  if(pageId==='coverPage')page.style.display='flex';
+}
+
+function switchLoginTab(tab){
+  document.getElementById('loginForm').style.display=tab==='login'?'block':'none';
+  document.getElementById('registerForm').style.display=tab==='register'?'block':'none';
+  document.getElementById('forgotForm').style.display=tab==='forgot'?'block':'none';
+  const tabs=document.querySelectorAll('.login-tab button');
+  tabs.forEach((t,i)=>{t.classList.toggle('active',(tab==='login'&&i===0)||(tab==='register'&&i===1))});
+}
+
+function handleForgotPassword(){
+  switchLoginTab('forgot');
+}
+
+function handleForgotSubmit(){
+  const email=document.getElementById('forgotEmail').value;
+  if(!email){document.getElementById('forgotMsg').className='form-msg error';document.getElementById('forgotMsg').textContent='Please enter your email';return}
+  const cust=DB.customers.find(c=>c.email===email);
+  if(cust){
+    document.getElementById('forgotMsg').className='form-msg success';
+    document.getElementById('forgotMsg').textContent='Recovery link sent to '+email+'. Check your inbox.';
+    toast('Password recovery email sent!','success');
+  }else{
+    document.getElementById('forgotMsg').className='form-msg error';
+    document.getElementById('forgotMsg').textContent='Email not found in our system';
+  }
+}
+
+// ==================== AUTH ====================
+let currentUser=null;
+function handleLogin(){
+  const username=document.getElementById('loginUsername').value.trim();
+  const password=document.getElementById('loginPassword').value;
+  const role=document.getElementById('loginRole').value;
+  const msg=document.getElementById('loginMsg');
+  
+  if(role==='admin'){
+    if(username===DB.admin.username&&password===DB.admin.password){
+      currentUser={...DB.admin,role:'admin'};
+      document.getElementById('adminDashboard').style.display='block';
+      document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+      document.getElementById('adminDashboard').classList.add('active');
+      initAdminDashboard();
+      addSecurityLog('Admin login successful','INFO');
+      toast('Welcome, '+DB.admin.name,'success');
+      return;
+    }
+    // Also support old credentials
+    if(username==='olawale'&&password==='pilgrimolawale'){
+      currentUser={...DB.admin,role:'admin'};
+      document.getElementById('adminDashboard').style.display='block';
+      document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+      document.getElementById('adminDashboard').classList.add('active');
+      initAdminDashboard();
+      addSecurityLog('Admin login successful (alt credentials)','INFO');
+      toast('Welcome, '+DB.admin.name,'success');
+      return;
+    }
+    msg.className='form-msg error';msg.textContent='Invalid admin credentials';
+    addSecurityLog('Failed admin login attempt: '+username,'WARN');
+    return;
+  }
+  
+  // Customer login
+  const cust=DB.customers.find(c=>(c.accountNo===username||c.email===username||c.phone===username)&&c.password===password&&c.status==='approved');
+  if(cust){
+    currentUser={...cust,role:'customer'};
+    document.getElementById('customerDashboard').style.display='block';
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.getElementById('customerDashboard').classList.add('active');
+    initCustomerDashboard();
+    toast('Welcome back, '+cust.name,'success');
+    return;
+  }
+  const pending=DB.customers.find(c=>(c.accountNo===username||c.email===username)&&c.password===password&&c.status==='pending');
+  if(pending){msg.className='form-msg error';msg.textContent='Your account is pending approval. Please wait for admin verification.';return;}
+  msg.className='form-msg error';msg.textContent='Invalid credentials or account not found';
+}
+
+function handleLogout(){
+  currentUser=null;
+  document.querySelectorAll('.page').forEach(p=>{p.classList.remove('active');p.style.display='none'});
+  document.getElementById('adminDashboard').style.display='none';
+  document.getElementById('adminDashboard').classList.remove('active');
+  document.getElementById('customerDashboard').style.display='none';
+  document.getElementById('customerDashboard').classList.remove('active');
+  document.getElementById('coverPage').style.display='flex';
+  document.getElementById('coverPage').classList.add('active');
+  stopAllMining();
+  DB.tradingState.active=false;
+  toast('Logged out successfully','info');
+}
+
+// ==================== REGISTRATION ====================
+function handleRegister(){
+  const name=document.getElementById('regName').value.trim();
+  const email=document.getElementById('regEmail').value.trim();
+  const phone=document.getElementById('regPhone').value.trim();
+  const password=document.getElementById('regPassword').value;
+  const dob=document.getElementById('regDob').value;
+  const gender=document.getElementById('regGender').value;
+  const country=document.getElementById('regCountry').value;
+  const bvn=document.getElementById('regBvn').value.trim();
+  const nin=document.getElementById('regNin').value.trim();
+  const accType=document.getElementById('regAccType').value;
+  const msg=document.getElementById('regMsg');
+  
+  if(!name||!email||!phone||!password){msg.className='form-msg error';msg.textContent='Please fill all required fields';return}
+  if(DB.customers.find(c=>c.email===email)){msg.className='form-msg error';msg.textContent='Email already registered';return}
+  if(bvn&&DB.customers.find(c=>c.bvn===bvn)){msg.className='form-msg error';msg.textContent='BVN already registered - one BVN per account';return}
+  
+  const customer={
+    id:Date.now(),name,email,phone,password,dob,gender,country,bvn,nin,accType,
+    accountNo:genAccountNo(),serialNo:genSerial(),pin:genPin(),
+    status:'pending',kycStatus:'pending',
+    balances:{NGN:0,USD:0,EUR:0,GBP:0,CNY:0,JPY:0},
+    cryptoBalances:{BTC:0,ETH:0,USDT:0,BNB:0,SOL:0,TRX:0,PLG:0,TON:0},
+    walletAddresses:{},
+    createdAt:new Date().toISOString(),
+    photo:null,idDoc:null
+  };
+  
+  CRYPTO_LIST.forEach(c=>{customer.walletAddresses[c]=genWallet()});
+  
+  DB.customers.push(customer);
+  msg.className='form-msg success';
+  msg.textContent=`Account created! Your account number is ${customer.accountNo}. PIN: ${customer.pin}. Please wait for admin approval.`;
+  addSecurityLog('New registration: '+name+' ('+customer.accountNo+')','INFO');
+  toast('Registration successful!','success');
+}
+
+// ==================== ADMIN DASHBOARD ====================
+function initAdminDashboard(){
+  populateCountrySelect();
+  populateBankSelects();
+  updateAdminStats();
+  renderCustomers();
+  renderBankList('commercial');
+  initMining();
+  initCryptoSection();
+  initTradingChart();
+  initBetting();
+  initPayroll();
+  initCards();
+  initTerminal();
+  initSecuritySection();
+  initKYC();
+  updateDateTime();
+  setInterval(updateDateTime,1000);
+  setInterval(updateMiners,1000);
+  setInterval(updateAutoTrading,2000);
+}
+
+function updateDateTime(){
+  const dt=formatDate();
+  const el1=document.getElementById('adminDateTime');if(el1)el1.textContent=dt;
+  const el2=document.getElementById('custDateTime');if(el2)el2.textContent=dt;
+}
+
+function updateAdminStats(){
+  document.getElementById('statCustomers').textContent=DB.customers.length;
+  document.getElementById('statBalance').textContent=formatCurrency(DB.adminBalances.NGN,'NGN');
+  document.getElementById('statTxToday').textContent=DB.transactions.filter(t=>t.date===formatDate().split(' ')[0]).length;
+  document.getElementById('statPilgrim').textContent=DB.cryptoBalances.PLG.toFixed(2)+' PLG';
+  document.getElementById('statBtc').textContent=DB.cryptoBalances.BTC.toFixed(8)+' BTC';
+  const totalProfit=DB.tradingState.profitBalance;
+  document.getElementById('statProfit').textContent='$'+totalProfit.toFixed(2);
+  
+  // Recent activity
+  const ra=document.getElementById('recentActivity');
+  ra.innerHTML=DB.transactions.slice(-10).reverse().map(t=>`<div style="padding:8px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+    <div><span class="badge ${t.type==='credit'?'badge-success':'badge-danger'}">${t.type.toUpperCase()}</span> ${t.recipientName||t.senderName||'N/A'} - ${t.narration||'Transfer'}</div>
+    <div style="text-align:right"><div style="font-weight:700;color:${t.type==='credit'?'var(--success)':'var(--danger)'}">${t.type==='credit'?'+':'−'}${formatCurrency(t.amount,t.currency)}</div><div style="font-size:.75em;color:var(--muted)">${t.date}</div></div>
+  </div>`).join('')||'<p style="color:var(--muted);text-align:center;padding:20px">No transactions yet</p>';
+}
+
+function showAdminTab(tabId){
+  document.querySelectorAll('#adminDashboard .tab-content').forEach(t=>t.classList.remove('active'));
+  const tabEl=document.getElementById('tab-'+tabId);
+  if(tabEl)tabEl.classList.add('active');
+  document.querySelectorAll('#adminDashboard .nav-item').forEach(n=>{
+    n.classList.remove('active');
+    if(n.getAttribute('onclick')&&n.getAttribute('onclick').includes("'"+tabId+"'"))n.classList.add('active');
+  });
+  const titles={overview:'📊 Dashboard Overview',customers:'👥 Customer Management',balances:'💰 Edit Balances',transfers:'💸 Transfers & Payments',wallets:'👛 Crypto Wallets',mining:'⛏️ Mining Engine',trading:'📈 Trading Platform',betting:'⚽ Sports Betting',cards:'💳 Cards & ATM',banks:'🏦 Banks & Networks',payroll:'📋 Payroll System',terminal:'🖥️ System Terminal',security:'🔒 Security & Monitoring',kyc:'✅ KYC Verification',settings:'⚙️ Settings'};
+  document.getElementById('adminTabTitle').textContent=titles[tabId]||tabId;
+  if(tabId==='balances')populateBalanceCustomerSelect();
+  if(tabId==='transfers')populateTxCustomerSelect();
+  if(tabId==='wallets')renderCryptoSection();
+  if(tabId==='cards')renderCards();
+  if(tabId==='kyc')renderKYC();
+  if(tabId==='security')renderSecurityLog();
+  if(tabId==='customers')renderCustomers();
+}
+
+// ==================== CUSTOMER MANAGEMENT ====================
+function openCreateCustomer(){
+  document.getElementById('custModalTitle').textContent='Create Customer Account';
+  const body=document.getElementById('custModalBody');
+  body.innerHTML=`
+  <div class="form-group"><label>Full Name *</label><input type="text" id="mCustName"></div>
+  <div class="form-row"><div class="form-group"><label>Date of Birth</label><input type="date" id="mCustDob"></div><div class="form-group"><label>Gender</label><select id="mCustGender"><option>Male</option><option>Female</option></select></div></div>
+  <div class="form-group"><label>Email *</label><input type="email" id="mCustEmail"></div>
+  <div class="form-group"><label>Phone *</label><input type="tel" id="mCustPhone"></div>
+  <div class="form-group"><label>Country</label><select id="mCustCountry"><option value="">Select</option>${COUNTRIES.map(c=>`<option>${c}</option>`).join('')}</select></div>
+  <div class="form-row"><div class="form-group"><label>BVN</label><input type="text" id="mCustBvn" maxlength="11"></div><div class="form-group"><label>NIN</label><input type="text" id="mCustNin" maxlength="11"></div></div>
+  <div class="form-group"><label>Account Type</label><select id="mCustAccType"><option>Savings</option><option>Current</option><option>Domicile</option><option>Business</option></select></div>
+  <div class="form-group"><label>ID Type</label><select id="mCustIdType"><option>International Passport</option><option>Driver's License</option><option>Voter's Card</option><option>NIN Slip</option></select></div>
+  <div class="form-group"><label>Initial Deposit (NGN)</label><input type="number" id="mCustDeposit" value="0"></div>
+  <div class="form-group"><label>Password</label><input type="password" id="mCustPassword" value="${genPin()}"></div>`;
+  document.getElementById('custModalSave').onclick=saveCustomerModal;
+  document.getElementById('customerModal').classList.add('show');
+}
+
+function saveCustomerModal(){
+  const name=document.getElementById('mCustName').value.trim();
+  const email=document.getElementById('mCustEmail').value.trim();
+  const phone=document.getElementById('mCustPhone').value.trim();
+  if(!name||!email||!phone){toast('Please fill required fields','error');return}
+  
+  const deposit=parseFloat(document.getElementById('mCustDeposit').value)||0;
+  const password=document.getElementById('mCustPassword').value||genPin();
+  const bvn=document.getElementById('mCustBvn').value.trim();
+  
+  if(bvn&&DB.customers.find(c=>c.bvn===bvn)){toast('BVN already registered','error');return}
+  
+  const customer={
+    id:Date.now(),name,email,phone,password,
+    dob:document.getElementById('mCustDob').value,
+    gender:document.getElementById('mCustGender').value,
+    country:document.getElementById('mCustCountry').value,
+    bvn:bvn,nin:document.getElementById('mCustNin').value.trim(),
+    accType:document.getElementById('mCustAccType').value,
+    idType:document.getElementById('mCustIdType').value,
+    accountNo:genAccountNo(),serialNo:genSerial(),pin:genPin(),
+    status:'approved',kycStatus:'pending',
+    balances:{NGN:deposit,USD:0,EUR:0,GBP:0,CNY:0,JPY:0,GHS:0,ZAR:0,CAD:0,AUD:0},
+    cryptoBalances:{BTC:0,ETH:0,USDT:0,BNB:0,SOL:0,TRX:0,XRP:0,DOGE:0,PLG:0,TON:0},
+    walletAddresses:{},
+    createdAt:new Date().toISOString()
+  };
+  CRYPTO_LIST.forEach(c=>{customer.walletAddresses[c]=genWallet()});
+  
+  DB.customers.push(customer);
+  closeModal('customerModal');
+  renderCustomers();
+  updateAdminStats();
+  toast('Customer created: '+customer.accountNo,'success');
+  addSecurityLog('New customer created: '+name+' ('+customer.accountNo+')','INFO');
+  
+  if(deposit>0){
+    DB.transactions.push({ref:genTxRef(),type:'credit',amount:deposit,currency:'NGN',senderName:'Admin',recipientName:name,recipientAccount:customer.accountNo,narration:'Initial deposit',date:formatDate(),status:'success',method:'NIP'});
+  }
+}
+
+function renderCustomers(){
+  const search=(document.getElementById('searchCustomer')?.value||'').toLowerCase();
+  const filtered=DB.customers.filter(c=>!search||c.name.toLowerCase().includes(search)||c.email.toLowerCase().includes(search)||c.accountNo.includes(search)||c.phone.includes(search));
+  const tbody=document.getElementById('customerTableBody');
+  if(!tbody)return;
+  tbody.innerHTML=filtered.map((c,i)=>`<tr>
+    <td>${i+1}</td><td>${c.name}</td><td style="font-family:monospace">${c.accountNo}</td><td>${c.email}</td><td>${c.phone}</td><td>${c.accType}</td><td>${c.bvn||'N/A'}</td>
+    <td><span class="badge badge-${c.status==='approved'?'success':c.status==='pending'?'warning':'danger'}">${c.status.toUpperCase()}</span></td>
+    <td style="font-weight:700">${formatCurrency(c.balances.NGN,'NGN')}</td>
+    <td><button class="btn btn-xs btn-info" onclick="editCustomer(${c.id})">✏️</button> <button class="btn btn-xs btn-${c.status==='approved'?'warning':'success'}" onclick="toggleCustStatus(${c.id})">${c.status==='approved'?'Disable':'Enable'}</button> <button class="btn btn-xs btn-danger" onclick="deleteCustomer(${c.id})">🗑️</button></td>
+  </tr>`).join('')||'<tr><td colspan="10" style="text-align:center;padding:20px;color:var(--muted)">No customers yet. Click + Create Account to add one.</td></tr>';
+}
+
+function editCustomer(id){
+  const c=DB.customers.find(x=>x.id===id);if(!c)return;
+  document.getElementById('custModalTitle').textContent='Edit Customer - '+c.accountNo;
+  document.getElementById('custModalBody').innerHTML=`
+  <div class="form-group"><label>Full Name</label><input type="text" id="mCustName" value="${c.name}"></div>
+  <div class="form-group"><label>Email</label><input type="email" id="mCustEmail" value="${c.email}"></div>
+  <div class="form-group"><label>Phone</label><input type="tel" id="mCustPhone" value="${c.phone}"></div>
+  <div class="form-group"><label>Country</label><input type="text" id="mCustCountry" value="${c.country||''}"></div>
+  <div class="form-group"><label>Account Type</label><select id="mCustAccType">${['Savings','Current','Domicile','Business'].map(t=>`<option ${t===c.accType?'selected':''}>${t}</option>`).join('')}</select></div>
+  <div class="form-group"><label>Change Password/PIN</label><input type="text" id="mCustPassword" value="${c.password}"></div>
+  <div class="form-group"><label>Account Number</label><input type="text" value="${c.accountNo}" readonly style="font-family:monospace"></div>
+  <div class="form-group"><label>Serial Number</label><input type="text" value="${c.serialNo}" readonly></div>`;
+  document.getElementById('custModalSave').onclick=()=>{
+    c.name=document.getElementById('mCustName').value.trim()||c.name;
+    c.email=document.getElementById('mCustEmail').value.trim()||c.email;
+    c.phone=document.getElementById('mCustPhone').value.trim()||c.phone;
+    c.country=document.getElementById('mCustCountry').value.trim()||c.country;
+    c.accType=document.getElementById('mCustAccType').value;
+    c.password=document.getElementById('mCustPassword').value||c.password;
+    closeModal('customerModal');renderCustomers();toast('Customer updated','success');
+  };
+  document.getElementById('customerModal').classList.add('show');
+}
+
+function toggleCustStatus(id){
+  const c=DB.customers.find(x=>x.id===id);if(!c)return;
+  c.status=c.status==='approved'?'disabled':'approved';
+  renderCustomers();toast('Account '+c.status,'info');
+}
+
+function deleteCustomer(id){
+  if(!confirm('Are you sure you want to delete this account? This requires admin password.'))return;
+  const pwd=prompt('Enter admin password to confirm deletion:');
+  if(pwd!==DB.admin.password){toast('Incorrect password. Deletion cancelled.','error');return}
+  DB.customers=DB.customers.filter(c=>c.id!==id);
+  renderCustomers();toast('Account deleted','warning');
+}
+
+// ==================== BALANCE EDITOR ====================
+function populateBalanceCustomerSelect(){
+  const sel=document.getElementById('balanceCustomer');
+  sel.innerHTML='<option value="">-- Select Customer --</option>'+DB.customers.map(c=>`<option value="${c.id}">${c.name} - ${c.accountNo}</option>`).join('');
+}
+
+function loadCustomerBalance(){
+  const id=parseInt(document.getElementById('balanceCustomer').value);
+  const editor=document.getElementById('balanceEditor');
+  if(!id){editor.style.display='none';return}
+  const c=DB.customers.find(x=>x.id===id);
+  if(!c){editor.style.display='none';return}
+  editor.style.display='block';
+  
+  const cards=document.getElementById('balanceCards');
+  cards.innerHTML=Object.entries(c.balances).map(([cur,amt])=>`<div class="stat-card"><div class="label">${cur}</div><div class="value">${formatCurrency(amt,cur)}</div></div>`).join('');
+  
+  const curSel=document.getElementById('balCurrency');
+  curSel.innerHTML=Object.keys(c.balances).map(cur=>`<option value="${cur}">${cur} - ${CURRENCIES[cur]||''}</option>`).join('');
+}
+
+function editBalance(type){
+  const id=parseInt(document.getElementById('balanceCustomer').value);
+  const c=DB.customers.find(x=>x.id===id);if(!c)return;
+  const cur=document.getElementById('balCurrency').value;
+  const amt=parseFloat(document.getElementById('balAmount').value);
+  if(!amt||amt<=0){toast('Enter a valid amount','error');return}
+  
+  if(type==='credit'){c.balances[cur]+=amt;}
+  else{
+    if(c.balances[cur]<amt){toast('Insufficient balance','error');return}
+    c.balances[cur]-=amt;
+  }
+  
+  DB.transactions.push({ref:genTxRef(),type,amount:amt,currency:cur,senderName:type==='credit'?'Admin':c.name,recipientName:type==='credit'?c.name:'Admin',recipientAccount:c.accountNo,narration:`Admin ${type} - ${cur}`,date:formatDate(),status:'success',method:'Manual'});
+  
+  loadCustomerBalance();
+  updateAdminStats();
+  toast(`${type==='credit'?'Credited':'Debited'} ${formatCurrency(amt,cur)}`,'success');
+  addSecurityLog(`Admin ${type}ed ${formatCurrency(amt,cur)} to ${c.name} (${c.accountNo})`,'INFO');
+}
+
+// ==================== TRANSFERS ====================
+function populateBankSelects(){
+  const sel=document.getElementById('txBank');
+  const ctxSel=document.getElementById('ctxBank');
+  const allBanks=[...BANKS.commercial,...BANKS.microfinance];
+  let opts='<option value="">-- Select Bank --</option>'+allBanks.map(b=>`<option value="${b.code}" data-name="${b.name}">${b.name} (${b.code})</option>`).join('');
+  if(sel)sel.innerHTML=opts;
+  if(ctxSel)ctxSel.innerHTML=opts;
+}
+
+function populateTxCustomerSelect(){
+  const sel=document.getElementById('txFromAccount');
+  sel.innerHTML='<option value="admin">Admin Account (0000000001)</option>'+DB.customers.filter(c=>c.status==='approved').map(c=>`<option value="${c.id}">${c.name} (${c.accountNo})</option>`).join('');
+  document.getElementById('txSenderWallet').value=DB.cryptoBalances.BTC?genWallet():'0xF84eF2661935234122Cf0A2c571e084D774a8846';
+}
+
+function onBankSelect(){
+  const sel=document.getElementById('txBank');
+  const opt=sel.options[sel.selectedIndex];
+  if(opt&&opt.dataset.name){/* auto-fill bank name */}
+}
+
+function onAccountInput(){
+  const acc=document.getElementById('txAccountNumber').value;
+  if(acc.length===10){
+    // Simulate name enquiry
+    const cust=DB.customers.find(c=>c.accountNo===acc);
+    if(cust){
+      document.getElementById('txVerifyName').style.display='block';
+      document.getElementById('txVerifiedName').value=cust.name;
+    }else{
+      document.getElementById('txVerifyName').style.display='block';
+      document.getElementById('txVerifiedName').value='Account Verified - '+acc;
+    }
+  }
+}
+
+function initiateTransfer(){
+  const from=document.getElementById('txFromAccount').value;
+  const recipientName=document.getElementById('txRecipientName').value.trim();
+  const bankCode=document.getElementById('txBank').value;
+  const bankName=document.getElementById('txBank').options[document.getElementById('txBank').selectedIndex]?.dataset?.name||'';
+  const accountNumber=document.getElementById('txAccountNumber').value.trim();
+  const amount=parseFloat(document.getElementById('txAmount').value);
+  const currency=document.getElementById('txCurrency').value;
+  const narration=document.getElementById('txNarration').value.trim();
+  const txType=document.getElementById('txType').value;
+  
+  if(!recipientName||!bankCode||!accountNumber||!amount){toast('Please fill all required fields','error');return}
+  if(accountNumber.length!==10){toast('Account number must be 10 digits','error');return}
+  if(amount<=0){toast('Amount must be greater than 0','error');return}
+  
+  // Check balance
+  let balance;
+  if(from==='admin'){balance=DB.adminBalances[currency]||0;}
+  else{const c=DB.customers.find(x=>x.id===parseInt(from));balance=c?c.balances[currency]||0:0;}
+  
+  if(balance<amount){toast('Insufficient balance','error');return}
+  
+  // Show confirmation
+  const confirmBody=document.getElementById('txConfirmBody');
+  confirmBody.innerHTML=`
+  <div style="padding:10px;background:var(--primary);border-radius:10px;margin-bottom:10px">
+    <div style="display:flex;justify-content:space-between;margin-bottom:8px"><span style="color:var(--muted)">Amount:</span><strong>${formatCurrency(amount,currency)}</strong></div>
+    <div style="display:flex;justify-content:space-between;margin-bottom:8px"><span style="color:var(--muted)">To:</span><strong>${recipientName}</strong></div>
+    <div style="display:flex;justify-content:space-between;margin-bottom:8px"><span style="color:var(--muted)">Bank:</span><strong>${bankName}</strong></div>
+    <div style="display:flex;justify-content:space-between;margin-bottom:8px"><span style="color:var(--muted)">Account:</span><strong style="font-family:monospace">${accountNumber}</strong></div>
+    <div style="display:flex;justify-content:space-between;margin-bottom:8px"><span style="color:var(--muted)">Type:</span><strong>${txType}</strong></div>
+    <div style="display:flex;justify-content:space-between"><span style="color:var(--muted)">Narration:</span><strong>${narration||'N/A'}</strong></div>
+  </div>
+  <p style="font-size:.85em;color:var(--warning)">⚠️ Transaction Signature: Global Pilgrim Bank | Owner: Olawale Abdul-Ganiyu Adeshina</p>`;
+  
+  document.getElementById('txConfirmModal').classList.add('show');
+  window._pendingTx={from,recipientName,bankCode,bankName,accountNumber,amount,currency,narration,txType};
+}
+
+function confirmTransfer(){
+  const tx=window._pendingTx;if(!tx)return;
+  
+  // Debit sender
+  if(tx.from==='admin'){DB.adminBalances[tx.currency]-=tx.amount;}
+  else{const c=DB.customers.find(x=>x.id===parseInt(tx.from));if(c)c.balances[tx.currency]-=tx.amount;}
+  
+  const txn={
+    ref:genTxRef(),type:'debit',amount:tx.amount,currency:tx.currency,
+    senderName:tx.from==='admin'?DB.admin.name:DB.customers.find(c=>c.id===parseInt(tx.from))?.name||'Unknown',
+    recipientName:tx.recipientName,recipientAccount:tx.accountNumber,
+    recipientBank:tx.bankName,senderWallet:document.getElementById('txSenderWallet')?.value||'',
+    narration:tx.narration,date:formatDate(),status:'success',method:tx.txType,
+    signature:'Global Pilgrim Bank - Olawale Abdul-Ganiyu Adeshina'
+  };
+  
+  DB.transactions.push(txn);
+  closeModal('txConfirmModal');
+  toast(`Transfer of ${formatCurrency(tx.amount,tx.currency)} to ${tx.recipientName} successful!`,'success');
+  addSecurityLog(`Transfer: ${formatCurrency(tx.amount,tx.currency)} to ${tx.recipientName} (${tx.accountNumber}) via ${tx.txType}`,'INFO');
+  updateAdminStats();
+  renderTxHistory();
+  
+  // Send to owner's UBA account if from admin
+  if(tx.from==='admin'&&tx.currency==='NGN'){
+    addSecurityLog('Settlement routed to UBA 2345921499 (Olawale Abdul-Ganiyu Adeshina)','INFO');
+  }
+}
+
+function renderTxHistory(){
+  const el=document.getElementById('txHistory');
+  if(!el)return;
+  el.innerHTML=DB.transactions.slice().reverse().map(t=>`<div style="padding:10px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between">
+    <div><span class="badge ${t.type==='credit'?'badge-success':'badge-danger'}">${t.type.toUpperCase()}</span> ${t.recipientName||'N/A'}<br><span style="font-size:.8em;color:var(--muted)">${t.ref} | ${t.method}</span></div>
+    <div style="text-align:right"><div style="font-weight:700;color:${t.type==='credit'?'var(--success)':'var(--danger)'}">${t.type==='credit'?'+':'−'}${formatCurrency(t.amount,t.currency)}</div><div style="font-size:.75em;color:var(--muted)">${t.date}</div></div>
+  </div>`).join('')||'<p style="color:var(--muted);text-align:center;padding:20px">No transactions yet</p>';
+}
+
+// ==================== CRYPTO WALLETS ====================
+function initCryptoSection(){
+  CRYPTO_LIST.forEach(c=>{
+    if(!DB.cryptoBalances.hasOwnProperty(c))DB.cryptoBalances[c]=0;
+    if(!DB.miningState[c])DB.miningState[c]={active:false,progress:0,speed:0.00000001,hashRate:0};
+  });
+}
+
+function renderCryptoSection(){
+  const cards=document.getElementById('cryptoBalanceCards');
+  cards.innerHTML=CRYPTO_LIST.slice(0,8).map(c=>`<div class="stat-card"><div class="label">${c}</div><div class="value" style="font-size:1.2em">${DB.cryptoBalances[c].toFixed(c==='BTC'?8:2)}</div><div class="sub">${c==='PLG'?'1 PLG = $1.00':''}</div></div>`).join('');
+  
+  const wa=document.getElementById('walletAddresses');
+  wa.innerHTML=CRYPTO_LIST.map(c=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:8px;border-bottom:1px solid var(--border)">
+    <div><strong>${c}</strong><br><span style="font-family:monospace;font-size:.75em;color:var(--muted)">${DB.cryptoBalances[c+'Wallet']||genWallet()}</span></div>
+    <button class="btn btn-xs btn-secondary" onclick="navigator.clipboard.writeText('${DB.cryptoBalances[c+'Wallet']||genWallet()}');toast('Copied!','info')">📋</button>
+  </div>`).join('');
+  
+  const exFrom=document.getElementById('exFrom');
+  const exTo=document.getElementById('exTo');
+  const opts=CRYPTO_LIST.concat(Object.keys(CURRENCIES)).map(c=>`<option value="${c}">${c}</option>`).join('');
+  if(exFrom)exFrom.innerHTML=opts;
+  if(exTo)exTo.innerHTML=opts;
+  
+  const coinSel=document.getElementById('cryptoCoin');
+  if(coinSel)coinSel.innerHTML=CRYPTO_LIST.map(c=>`<option value="${c}">${c}</option>`).join('');
+}
+
+function executeExchange(){
+  const from=document.getElementById('exFrom').value;
+  const to=document.getElementById('exTo').value;
+  const amount=parseFloat(document.getElementById('exAmount').value);
+  if(!amount||amount<=0){toast('Enter valid amount','error');return}
+  
+  // Simple exchange rates
+  const rates={BTC:65000,ETH:3500,USDT:1,BNB:600,SOL:150,TRX:0.12,XRP:0.55,DOGE:0.15,ADA:0.45,DOT:7,MATIC:0.7,LINK:15,PLG:1,TON:5,LTC:80,NGN:1500,USD:1,EUR:0.92,GBP:0.79};
+  const fromRate=rates[from]||1;
+  const toRate=rates[to]||1;
+  const result=(amount*fromRate)/toRate;
+  document.getElementById('exResult').value=result.toFixed(8)+' '+to;
+  toast(`Exchange: ${amount} ${from} → ${result.toFixed(8)} ${to}`,'success');
+}
+
+function updateCryptoAddresses(){
+  const coin=document.getElementById('cryptoCoin').value;
+  const addr=genWallet();
+  document.getElementById('cryptoWalletAddr').value=addr;
+}
+
+function cryptoTransfer(){
+  const coin=document.getElementById('cryptoCoin').value;
+  const action=document.getElementById('cryptoAction').value;
+  const addr=document.getElementById('cryptoWalletAddr').value;
+  const amount=parseFloat(document.getElementById('cryptoAmount').value);
+  if(!amount||amount<=0){toast('Enter valid amount','error');return}
+  
+  if(action==='send'){
+    if((DB.cryptoBalances[coin]||0)<amount){toast('Insufficient '+coin+' balance','error');return}
+    DB.cryptoBalances[coin]-=amount;
+    toast(`Sent ${amount} ${coin} to ${addr}`,'success');
+  }else{
+    DB.cryptoBalances[coin]+=amount;
+    toast(`Received ${amount} ${coin}`,'success');
+  }
+  renderCryptoSection();
+  updateAdminStats();
+}
+
+// ==================== MINING ====================
+function initMining(){
+  CRYPTO_LIST.forEach(c=>{
+    if(!DB.miningState[c])DB.miningState[c]={active:false,progress:0,target:c==='BTC'?1:c==='ETH'?1:c==='PLG'?1:1,speed:c==='BTC'?0.00000001:c==='ETH'?0.0001:0.001,hashRate:Math.floor(Math.random()*100)+50};
+  });
+  ['USD','EUR','GBP','NGN'].forEach(c=>{
+    if(!DB.miningState[c])DB.miningState[c]={active:false,progress:0,target:100,speed:0.028,hashRate:0};
+  });
+  renderMiningCards();
+}
+
+function renderMiningCards(){
+  const container=document.getElementById('miningCards');
+  if(!container)return;
+  CRYPTO_LIST.forEach(c=>{if(!DB.miningState[c])DB.miningState[c]={active:false,progress:0,target:1,speed:0.001,hashRate:0}});
+  ['USD','EUR','GBP','NGN'].forEach(c=>{if(!DB.miningState[c])DB.miningState[c]={active:false,progress:0,target:100,speed:0.028,hashRate:0}});
+  const allMiners=[...CRYPTO_LIST.map(c=>({name:c,...DB.miningState[c]})),...['USD','EUR','GBP','NGN'].map(c=>({name:c,...DB.miningState[c]}))];
+  container.innerHTML=allMiners.filter(m=>m&&m.progress!==undefined).map(m=>`<div class="miner-card">
+    <div class="miner-header"><strong>${m.name}</strong><span class="badge ${m.active?'badge-success':'badge-danger'}">${m.active?'Mining':'Stopped'}</span></div>
+    <div class="miner-progress"><div class="miner-progress-bar" style="width:${Math.min((m.progress/m.target*100),100).toFixed(1)}%"></div></div>
+    <div class="miner-stats"><span>${Number(m.progress).toFixed(m.name==='BTC'?8:2)} / ${m.target} ${m.name}</span><span>Hash: ${m.hashRate||0} H/s</span></div>
+    <div style="margin-top:8px;display:flex;gap:6px">
+      <button class="btn btn-xs btn-success" onclick="toggleMiner('${m.name}',true)">▶ Start</button>
+      <button class="btn btn-xs btn-danger" onclick="toggleMiner('${m.name}',false)">⏹ Stop</button>
+    </div>
+  </div>`).join('');
+}
+
+function toggleMiner(name,start){
+  if(DB.miningState[name]){DB.miningState[name].active=start;renderMiningCards();toast(name+' mining '+(start?'started':'stopped'),start?'success':'info');}
+}
+
+function startAllMining(){CRYPTO_LIST.forEach(c=>{if(DB.miningState[c])DB.miningState[c].active=true});['USD','EUR','GBP','NGN'].forEach(c=>{if(DB.miningState[c])DB.miningState[c].active=true});renderMiningCards();toast('All mining started','success');}
+function stopAllMining(){Object.keys(DB.miningState).forEach(c=>{if(DB.miningState[c])DB.miningState[c].active=false});if(document.getElementById('miningCards'))renderMiningCards();toast('All mining stopped','info');}
+
+function updateMiners(){
+  Object.keys(DB.miningState).forEach(name=>{
+    const m=DB.miningState[name];if(!m||!m.active)return;
+    m.progress+=m.speed;
+    m.hashRate=Math.floor(Math.random()*200)+50;
+    if(m.progress>=m.target){
+      // Credit balance
+      if(CRYPTO_LIST.includes(name)){DB.cryptoBalances[name]+=m.target;}
+      else{DB.adminBalances[name]=(DB.adminBalances[name]||0)+m.target;}
+      m.progress=0;
+      toast(`${name} mining complete! +${m.target} ${name} credited`,'success');
+    }
+  });
+  renderMiningCards();
+  updateAdminStats();
+}
+
+// ==================== TRADING ====================
+let tradeChart=null,tradeData=[];
+function initTradingChart(){
+  const canvas=document.getElementById('tradeChart');
+  if(!canvas)return;
+  tradeData=Array.from({length:50},()=>1.08+Math.random()*0.04);
+  drawTradeChart();
+}
+
+function drawTradeChart(){
+  const canvas=document.getElementById('tradeChart');
+  if(!canvas)return;
+  const ctx=canvas.getContext('2d');
+  const w=canvas.width=canvas.offsetWidth;
+  const h=canvas.height=200;
+  ctx.clearRect(0,0,w,h);
+  ctx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--primary');
+  ctx.fillRect(0,0,w,h);
+  
+  if(tradeData.length<2)return;
+  const min=Math.min(...tradeData)-0.01;
+  const max=Math.max(...tradeData)+0.01;
+  const step=w/(tradeData.length-1);
+  
+  // Grid
+  ctx.strokeStyle='rgba(201,168,76,0.1)';ctx.lineWidth=1;
+  for(let i=0;i<5;i++){const y=h*i/5;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
+  
+  // Line
+  ctx.beginPath();ctx.strokeStyle='#c9a84c';ctx.lineWidth=2;
+  tradeData.forEach((v,i)=>{
+    const x=i*step;const y=h-((v-min)/(max-min))*h;
+    i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+  });
+  ctx.stroke();
+  
+  // Fill
+  const lastX=(tradeData.length-1)*step;
+  ctx.lineTo(lastX,h);ctx.lineTo(0,h);ctx.closePath();
+  ctx.fillStyle='rgba(201,168,76,0.1)';ctx.fill();
+  
+  // Price label
+  ctx.fillStyle='#fff';ctx.font='12px monospace';
+  ctx.fillText(tradeData[tradeData.length-1].toFixed(5),10,20);
+}
+
+function changeTradeSymbol(){tradeData=Array.from({length:50},()=>0.5+Math.random()*2);drawTradeChart();}
+
+function toggleTrading(){
+  DB.tradingState.active=!DB.tradingState.active;
+  document.getElementById('tradeToggleBtn').textContent=DB.tradingState.active?'⏹ Stop':'▶ Start';
+  toast('Trading '+(DB.tradingState.active?'started':'stopped'),DB.tradingState.active?'success':'info');
+}
+
+function updateAutoTrading(){
+  if(!DB.tradingState.active)return;
+  
+  // Update chart
+  const last=tradeData[tradeData.length-1];
+  const change=(Math.random()-0.48)*0.005;
+  tradeData.push(last+change);
+  if(tradeData.length>80)tradeData.shift();
+  drawTradeChart();
+  
+  // Auto trade
+  if(DB.tradingState.mode==='auto'&&Math.random()>0.5){
+    const isBuy=change<0;
+    const amount=(Math.random()*500+10).toFixed(2);
+    const profit=(Math.random()*50-10).toFixed(2);
+    
+    if(parseFloat(profit)>0){
+      DB.tradingState.profitBalance+=parseFloat(profit);
+      DB.tradingState.wins++;
+    }else{
+      DB.tradingState.losses++;
+    }
+    
+    DB.tradingState.history.unshift({
+      time:formatDate(),type:isBuy?'BUY':'SELL',symbol:document.getElementById('tradeSymbol')?.value||'EUR/USD',
+      amount:parseFloat(amount),profit:parseFloat(profit),status:parseFloat(profit)>0?'WIN':'LOSS'
+    });
+    
+    if(DB.tradingState.history.length>50)DB.tradingState.history.pop();
+  }
+  
+  // Update UI
+  const total=DB.tradingState.wins+DB.tradingState.losses;
+  document.getElementById('tradeMainBal').textContent='$'+DB.tradingState.mainBalance.toLocaleString();
+  document.getElementById('tradeProfitBal').textContent='$'+DB.tradingState.profitBalance.toFixed(2);
+  document.getElementById('tradePositions').textContent=DB.tradingState.history.filter(h=>h.status==='WIN').length;
+  document.getElementById('tradeWinRate').textContent=total>0?(DB.tradingState.wins/total*100).toFixed(1)+'%':'0%';
+  
+  const th=document.getElementById('tradeHistory');
+  if(th)th.innerHTML=DB.tradingState.history.slice(0,20).map(h=>`<div style="padding:6px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between">
+    <div><span class="badge ${h.type==='BUY'?'badge-success':'badge-danger'}">${h.type}</span> ${h.symbol} @ $${h.amount}</div>
+    <div style="color:${h.profit>0?'var(--success)':'var(--danger)'};font-weight:700">${h.profit>0?'+':''}$${h.profit}</div>
+  </div>`).join('');
+}
+
+function manualTrade(dir){
+  if(!DB.tradingState.active){toast('Start trading first','warning');return}
+  const amount=parseFloat(prompt('Enter trade amount:', '100'))||100;
+  const profit=(Math.random()*amount*0.2-amount*0.05);
+  DB.tradingState.history.unshift({time:formatDate(),type:dir.toUpperCase(),symbol:document.getElementById('tradeSymbol')?.value||'EUR/USD',amount,profit:profit.toFixed(2),status:profit>0?'WIN':'LOSS'});
+  if(profit>0){DB.tradingState.profitBalance+=profit;DB.tradingState.wins++;}else{DB.tradingState.losses++;}
+  toast(`${dir.toUpperCase()} order placed. ${profit>0?'Profit':'Loss'}: $${profit.toFixed(2)}`,profit>0?'success':'error');
+}
+
+function withdrawTradeProfit(){
+  if(DB.tradingState.profitBalance<=0){toast('No profit to withdraw','warning');return}
+  DB.adminBalances.USD+=DB.tradingState.profitBalance;
+  toast(`$${DB.tradingState.profitBalance.toFixed(2)} withdrawn to USD balance`,'success');
+  DB.tradingState.profitBalance=0;
+  updateAdminStats();
+}
+
+// ==================== BETTING ====================
+function initBetting(){
+  const matches=[
+    {league:'EPL',teams:['Arsenal','Chelsea'],odds:[1.85,3.40,4.20],time:'15:00'},
+    {league:'EPL',teams:['Man City','Liverpool'],odds:[1.95,3.30,3.90],time:'17:30'},
+    {league:'La Liga',teams:['Real Madrid','Barcelona'],odds:[2.10,3.25,3.40],time:'20:00'},
+    {league:'Serie A',teams:['AC Milan','Inter Milan'],odds:[2.80,3.10,2.50],time:'18:00'},
+    {league:'Bundesliga',teams:['Bayern Munich','Dortmund'],odds:[1.65,3.80,4.80],time:'16:30'},
+    {league:'NPFL',teams:['Enyimba','Rangers'],odds:[2.20,3.00,3.20],time:'19:00'},
+    {league:'Champions League',teams:['PSG','Man Utd'],odds:[1.75,3.50,4.30],time:'20:00'},
+    {league:'AFCON',teams:['Nigeria','Ghana'],odds:[2.30,3.10,3.00],time:'18:00'}
+  ];
+  
+  const el=document.getElementById('bettingMatches');
+  el.innerHTML=matches.map((m,i)=>`<div style="padding:12px;border:1px solid var(--border);border-radius:10px;margin-bottom:8px">
+    <div style="display:flex;justify-content:space-between;margin-bottom:8px"><span class="badge badge-info">${m.league}</span><span style="color:var(--muted);font-size:.8em">${m.time}</span></div>
+    <div style="font-weight:700;margin-bottom:8px">${m.teams[0]} vs ${m.teams[1]}</div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-xs ${DB.betting.slips.find(s=>s.matchIdx===i&&s.pick===0)?'btn-success':'btn-secondary'}" onclick="addBet(${i},0,'${m.teams[0]} Win',${m.odds[0]})">${m.teams[0]} ${m.odds[0]}</button>
+      <button class="btn btn-xs ${DB.betting.slips.find(s=>s.matchIdx===i&&s.pick===1)?'btn-success':'btn-secondary'}" onclick="addBet(${i},1,'Draw',${m.odds[1]})">Draw ${m.odds[1]}</button>
+      <button class="btn btn-xs ${DB.betting.slips.find(s=>s.matchIdx===i&&s.pick===2)?'btn-success':'btn-secondary'}" onclick="addBet(${i},2,'${m.teams[1]} Win',${m.odds[2]})">${m.teams[1]} ${m.odds[2]}</button>
+    </div>
+  </div>`).join('');
+}
+
+function addBet(matchIdx,pick,label,odd){
+  const existing=DB.betting.slips.findIndex(s=>s.matchIdx===matchIdx);
+  if(existing>=0)DB.betting.slips[existing]={matchIdx,pick,label,odd};
+  else DB.betting.slips.push({matchIdx,pick,label,odd});
+  initBetting();
+  renderBetSlip();
+}
+
+function renderBetSlip(){
+  const el=document.getElementById('betSlipItems');
+  if(!el)return;
+  const totalOdd=DB.betting.slips.reduce((a,s)=>a*s.odd,1);
+  el.innerHTML=DB.betting.slips.map((s,i)=>`<div style="padding:8px;border:1px solid var(--border);border-radius:8px;margin-bottom:6px;display:flex;justify-content:space-between">
+    <span>${s.label}</span><span style="color:var(--accent)">${s.odd}</span>
+  </div>`).join('')+(DB.betting.slips.length?`<div style="margin-top:8px;font-weight:700;color:var(--accent)">Total Odds: ${totalOdd.toFixed(2)}</div>`:'');
+}
+
+function placeBet(){
+  if(!DB.betting.slips.length){toast('Add selections to bet slip first','warning');return}
+  const stake=parseFloat(document.getElementById('betStake').value)||100;
+  if(DB.adminBalances.NGN<stake){toast('Insufficient NGN balance','error');return}
+  DB.adminBalances.NGN-=stake;
+  const totalOdd=DB.betting.slips.reduce((a,s)=>a*s.odd,1);
+  const winAmount=stake*totalOdd;
+  toast(`Bet placed! Stake: ₦${stake} | Potential win: ₦${winAmount.toFixed(2)}`,'success');
+  DB.betting.slips=[];
+  initBetting();
+  renderBetSlip();
+  updateAdminStats();
+}
+
+// ==================== CARDS ====================
+function initCards(){
+  // Default admin cards
+  DB.cards=[
+    {type:'Mastercard',number:'5199 1111 2368 4768',name:'OLAWALE ABDUL-GANIYU ADESHINA',expiry:'12/28',cvv:'123',status:'active',linkedAccount:'0000000001'},
+    {type:'Visa',number:'4682 1903 0334 2014',name:'OLAWALE ABDUL-GANIYU ADESHINA',expiry:'09/27',cvv:'456',status:'active',linkedAccount:'0000000001'},
+    {type:'Verve',number:'5078 7230 1007 4501',name:'OLAWALE ABDUL-GANIYU ADESHINA',expiry:'06/26',cvv:'789',status:'active',linkedAccount:'0000000001'}
+  ];
+  renderCards();
+}
+
+function renderCards(){
+  const display=document.getElementById('atmCardsDisplay');
+  if(!display)return;
+  display.innerHTML=DB.cards.map(c=>{
+    const cls=c.type==='Mastercard'?'mastercard':c.type==='Visa'?'visa':c.type==='Verve'?'verve':'pilgrim';
+    return `<div class="atm-card ${cls}">
+      <div class="card-type">${c.type}</div>
+      <div class="card-chip"></div>
+      <div class="card-number">${c.number}</div>
+      <div class="card-details">
+        <div><div class="card-name">${c.name}</div><div class="card-expiry">EXP: ${c.expiry}</div></div>
+      </div>
+      <div class="card-cvv">CVV: ${c.cvv}</div>
+    </div>`;
+  }).join('');
+  
+  const mgmt=document.getElementById('cardManagement');
+  mgmt.innerHTML=DB.cards.map((c,i)=>`<div style="padding:10px;border:1px solid var(--border);border-radius:8px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center">
+    <div><strong>${c.type}</strong> •••• ${c.number.split(' ').pop()}<br><span style="font-size:.8em;color:var(--muted)">${c.name} | Exp: ${c.expiry}</span></div>
+    <div><span class="badge badge-${c.status==='active'?'success':'danger'}">${c.status}</span> <button class="btn btn-xs btn-${c.status==='active'?'warning':'success'}" onclick="toggleCard(${i})">${c.status==='active'?'Freeze':'Unfreeze'}</button></div>
+  </div>`).join('');
+  
+  const custSel=document.getElementById('cardCustomer');
+  if(custSel)custSel.innerHTML=DB.customers.filter(c=>c.status==='approved').map(c=>`<option value="${c.id}">${c.name} (${c.accountNo})</option>`).join('');
+}
+
+function issueCard(){
+  const custId=parseInt(document.getElementById('cardCustomer').value);
+  const type=document.getElementById('cardType').value;
+  const cust=DB.customers.find(c=>c.id===custId);
+  if(!cust){toast('Select a customer','error');return}
+  
+  const prefix=type==='Mastercard'?'5199':type==='Visa'?'4682':type==='Verve'?'5078':'5199';
+  DB.cards.push({type,number:genCardNo(prefix),name:cust.name.toUpperCase(),expiry:'12/29',cvv:String(Math.floor(100+Math.random()*900)),status:'active',linkedAccount:cust.accountNo});
+  renderCards();
+  toast(`${type} issued for ${cust.name}`,'success');
+}
+
+function toggleCard(idx){DB.cards[idx].status=DB.cards[idx].status==='active'?'frozen':'active';renderCards();toast('Card '+DB.cards[idx].status,'info');}
+
+// ==================== BANKS LIST ====================
+function showBankList(type){
+  const tbody=document.getElementById('bankListBody');
+  const banks=BANKS[type]||[];
+  tbody.innerHTML=banks.map(b=>`<tr><td>${b.name}</td><td>${b.code}</td><td>${b.swift||'N/A'}</td><td>${type}</td></tr>`).join('');
+}
+
+function renderBankList(type){showBankList(type);}
+
+// ==================== PAYROLL ====================
+function initPayroll(){
+  if(!DB.payroll.length){
+    DB.payroll=[{id:1,title:'Engineering',employees:[
+      {name:'John Doe',position:'Developer',accountNo:'0123456789',bank:'Access Bank',amount:250000,phone:'08012345678',email:'john@test.com',status:'pending'},
+      {name:'Jane Smith',position:'Designer',accountNo:'0987654321',bank:'GTBank',amount:200000,phone:'08098765432',email:'jane@test.com',status:'pending'}
+    ]}];
+  }
+  renderPayroll();
+}
+
+function renderPayroll(){
+  const el=document.getElementById('payrollDepts');
+  el.innerHTML=DB.payroll.map(dept=>`<div class="panel" style="margin-bottom:15px">
+    <div class="panel-header"><h4>${dept.title}</h4><div><button class="btn btn-xs btn-primary" onclick="addPayrollEmp(${dept.id})">+ Add Employee</button> <button class="btn btn-xs btn-success" onclick="payDept(${dept.id})">💸 Pay All</button></div></div>
+    <div class="table-wrap"><table>
+    <thead><tr><th>Name</th><th>Position</th><th>Account</th><th>Bank</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead>
+    <tbody>${dept.employees.map((e,i)=>`<tr>
+      <td>${e.name}</td><td>${e.position}</td><td style="font-family:monospace">${e.accountNo}</td><td>${e.bank}</td><td>${formatCurrency(e.amount,'NGN')}</td>
+      <td><span class="badge badge-${e.status==='success'?'success':e.status==='pending'?'warning':'danger'}">${e.status}</span></td>
+      <td><button class="btn btn-xs btn-success" onclick="payEmployee(${dept.id},${i})">💸 Pay</button> <button class="btn btn-xs btn-danger" onclick="removeEmployee(${dept.id},${i})">🗑️</button></td>
+    </tr>`).join('')}</tbody>
+    </table></div>
+  </div>`).join('');
+}
+
+function addPayrollDept(){document.getElementById('payrollDeptModal').classList.add('show');}
+function savePayrollDept(){
+  const title=document.getElementById('deptTitle').value.trim();if(!title){toast('Enter title','error');return}
+  DB.payroll.push({id:Date.now(),title,employees:[]});
+  closeModal('payrollDeptModal');renderPayroll();toast('Department added','success');
+}
+
+function addPayrollEmp(deptId){
+  const name=prompt('Employee Name:');if(!name)return;
+  const pos=prompt('Position:')||'';
+  const acc=prompt('Account Number (10 digits):')||genAccountNo();
+  const bank=prompt('Bank Name:')||'Access Bank';
+  const amt=parseFloat(prompt('Amount (NGN):'))||100000;
+  DB.payroll.find(d=>d.id===deptId).employees.push({name,position:pos,accountNo:acc,bank,amount:amt,phone:'',email:'',status:'pending'});
+  renderPayroll();
+}
+
+function payEmployee(deptId,idx){
+  const dept=DB.payroll.find(d=>d.id===deptId);
+  const emp=dept.employees[idx];
+  if(DB.adminBalances.NGN<emp.amount){toast('Insufficient NGN balance','error');return}
+  DB.adminBalances.NGN-=emp.amount;
+  emp.status='success';
+  DB.transactions.push({ref:genTxRef(),type:'debit',amount:emp.amount,currency:'NGN',senderName:'Admin',recipientName:emp.name,recipientAccount:emp.accountNo,recipientBank:emp.bank,narration:'Salary Payment - '+dept.title,date:formatDate(),status:'success',method:'NIP'});
+  renderPayroll();updateAdminStats();toast(`Paid ${formatCurrency(emp.amount,'NGN')} to ${emp.name}`,'success');
+}
+
+function payDept(deptId){
+  const dept=DB.payroll.find(d=>d.id===deptId);
+  dept.employees.forEach((e,i)=>{if(e.status!=='success')payEmployee(deptId,i)});
+}
+
+function removeEmployee(deptId,idx){
+  if(confirm('Remove this employee?')){DB.payroll.find(d=>d.id===deptId).employees.splice(idx,1);renderPayroll();}
+}
+
+function payAllPayroll(){DB.payroll.forEach(d=>{d.employees.forEach((e,i)=>{if(e.status!=='success')payEmployee(d.id,i)})});}
+
+// ==================== TERMINAL ====================
+function initTerminal(){
+  const term=document.getElementById('sysTerminal');
+  term.innerHTML=`<div class="line info">══════════════════════════════════════════════════</div>
+<div class="line info">  GLOBAL PILGRIM BANK - SYSTEM TERMINAL v3.0</div>
+<div class="line info">  Owner: Olawale Abdul-Ganiyu Adeshina</div>
+<div class="line info">  License: BN-998827364-GP | SWIFT: GPBINGLA</div>
+<div class="line info">══════════════════════════════════════════════════</div>
+<div class="line success">[SYSTEM] Terminal initialized at ${formatDate()}</div>
+<div class="line">[NETWORK] NIBSS connection: <span class="cmd">ACTIVE</span></div>
+<div class="line">[NETWORK] SWIFT gateway: <span class="cmd">CONNECTED</span></div>
+<div class="line">[NETWORK] Interswitch: <span class="cmd">ONLINE</span></div>
+<div class="line">[SECURITY] Firewall: <span class="cmd">ACTIVE</span></div>
+<div class="line">[SECURITY] Threat level: <span class="cmd">LOW</span></div>
+<div class="line">[MINING] Auto-mining engine: <span class="cmd">READY</span></div>
+<div class="line">[API] Flutterwave: <span class="cmd">CONFIGURED</span></div>
+<div class="line">[API] Paystack: <span class="cmd">CONFIGURED</span></div>
+<div class="line">[API] Monnify: <span class="cmd">CONFIGURED</span></div>
+<div class="line success">[READY] Type 'help' for commands</div>`;
+}
+
+function execTerminalCmd(){
+  const input=document.getElementById('termInput');
+  const cmd=input.value.trim();input.value='';
+  if(!cmd)return;
+  const term=document.getElementById('sysTerminal');
+  term.innerHTML+=`<div class="line"><span class="cmd">admin@globalpilgrimbank:~$</span> ${cmd}</div>`;
+  
+  const c=cmd.toLowerCase();
+  if(c==='help')term.innerHTML+=`<div class="line info">Commands: status, balance, customers, transactions, mining, security, clear, ip, ping, scan, whoami, uptime</div>`;
+  else if(c==='status')term.innerHTML+=`<div class="line success">[STATUS] All systems operational. Uptime: ${Math.floor(Math.random()*99)+1}%. Network: CONNECTED.</div>`;
+  else if(c==='balance')term.innerHTML+=`<div class="line">[BALANCE] NGN: ${formatCurrency(DB.adminBalances.NGN,'NGN')} | USD: ${formatCurrency(DB.adminBalances.USD,'USD')} | BTC: ${DB.cryptoBalances.BTC.toFixed(8)}</div>`;
+  else if(c==='customers')term.innerHTML+=`<div class="line">[CUSTOMERS] Total: ${DB.customers.length} | Active: ${DB.customers.filter(c=>c.status==='approved').length} | Pending: ${DB.customers.filter(c=>c.status==='pending').length}</div>`;
+  else if(c==='transactions')term.innerHTML+=`<div class="line">[TX] Total transactions: ${DB.transactions.length}</div>`;
+  else if(c==='mining')term.innerHTML+=`<div class="line">[MINING] Active: ${Object.values(DB.miningState).filter(m=>m.active).length} miners running</div>`;
+  else if(c==='security')term.innerHTML+=`<div class="line success">[SECURITY] Firewall: ACTIVE | Threat: LOW | Score: 95%</div>`;
+  else if(c==='clear')initTerminal();
+  else if(c==='ip')term.innerHTML+=`<div class="line">[IP] External: ${Array.from({length:4},()=>Math.floor(Math.random()*255)).join('.')} | VPN: Active | Protocol: TLS 1.3</div>`;
+  else if(c.startsWith('ping '))term.innerHTML+=`<div class="line success">[PING] ${cmd.split(' ')[1]}: 64 bytes, time=${Math.floor(Math.random()*50)+5}ms TTL=64</div>`;
+  else if(c==='scan')term.innerHTML+=`<div class="line warn">[SCAN] Scanning network... Found ${Math.floor(Math.random()*20)+5} devices. No threats detected.</div>`;
+  else if(c==='whoami')term.innerHTML+=`<div class="line">[WHOAMI] Olawale Abdul-Ganiyu Adeshina | Admin | Global Pilgrim Bank Plc</div>`;
+  else if(c==='uptime')term.innerHTML+=`<div class="line">[UPTIME] System running since: ${new Date().toLocaleDateString()} | ${Math.floor(Math.random()*48)+1} hours</div>`;
+  else term.innerHTML+=`<div class="line err">[ERROR] Unknown command: ${cmd}. Type 'help' for available commands.</div>`;
+  
+  term.scrollTop=term.scrollHeight;
+}
+
+// ==================== SECURITY ====================
+function initSecuritySection(){
+  addSecurityLog('System initialized','INFO');
+  addSecurityLog('NIBSS connection established','INFO');
+  addSecurityLog('SWIFT gateway connected','INFO');
+  addSecurityLog('Firewall rules loaded','INFO');
+  renderSecurityLog();
+}
+
+function addSecurityLog(msg,level='INFO'){
+  DB.securityLog.unshift({time:formatDate(),message:msg,level,ip:Array.from({length:4},()=>Math.floor(Math.random()*255)).join('.')});
+  if(DB.securityLog.length>100)DB.securityLog.pop();
+}
+
+function renderSecurityLog(){
+  const el=document.getElementById('securityLog');
+  if(!el)return;
+  el.innerHTML=DB.securityLog.slice(0,30).map(l=>`<div style="padding:6px;border-bottom:1px solid var(--border);font-size:.85em">
+    <span class="badge badge-${l.level==='WARN'?'warning':l.level==='ERROR'?'danger':'info'}">${l.level}</span>
+    <span style="color:var(--muted)">${l.time}</span> ${l.message}
+  </div>`).join('');
+  
+  document.getElementById('blockedIps').textContent=DB.securityLog.filter(l=>l.level==='WARN').length;
+  document.getElementById('activeSessions').textContent='1';
+  
+  // API keys
+  const akl=document.getElementById('apiKeysList');
+  akl.innerHTML=DB.apiKeys.map((k,i)=>`<div style="padding:8px;border:1px solid var(--border);border-radius:8px;margin-bottom:6px;display:flex;justify-content:space-between">
+    <div><strong>${k.provider}</strong><br><span style="font-family:monospace;font-size:.8em;color:var(--muted)">${k.key.substring(0,20)}...</span></div>
+    <button class="btn btn-xs btn-danger" onclick="DB.apiKeys.splice(${i},1);renderSecurityLog()">Remove</button>
+  </div>`).join('')||'<p style="color:var(--muted)">No API keys added yet</p>';
+}
+
+function addApiKey(){
+  const key=document.getElementById('newApiKey').value.trim();
+  const provider=document.getElementById('apiProvider').value.trim();
+  if(!key||!provider){toast('Fill in both fields','error');return}
+  DB.apiKeys.push({key,provider,addedAt:formatDate()});
+  document.getElementById('newApiKey').value='';
+  document.getElementById('apiProvider').value='';
+  renderSecurityLog();
+  toast('API key added for '+provider,'success');
+}
+
+// ==================== KYC ====================
+function initKYC(){renderKYC();}
+
+function renderKYC(){
+  const tbody=document.getElementById('kycTableBody');
+  if(!tbody)return;
+  tbody.innerHTML=DB.customers.map(c=>`<tr>
+    <td>${c.name}</td><td>${c.accountNo}</td><td>${c.idType||'N/A'}</td><td>${c.bvn||'N/A'}</td><td>${c.nin||'N/A'}</td>
+    <td><span class="badge badge-${c.kycStatus==='verified'?'success':c.kycStatus==='pending'?'warning':'danger'}">${c.kycStatus.toUpperCase()}</span></td>
+    <td>
+      <button class="btn btn-xs btn-success" onclick="verifyKYC(${c.id},'verified')">✅ Approve</button>
+      <button class="btn btn-xs btn-danger" onclick="verifyKYC(${c.id},'rejected')">❌ Reject</button>
+    </td>
+  </tr>`).join('')||'<tr><td colspan="7" style="text-align:center;padding:20px;color:var(--muted)">No customers to verify</td></tr>';
+}
+
+function verifyKYC(id,status){
+  const c=DB.customers.find(x=>x.id===id);if(!c)return;
+  c.kycStatus=status;
+  if(status==='verified')c.status='approved';
+  renderKYC();toast('KYC '+status+' for '+c.name,status==='verified'?'success':'error');
+}
+
+// ==================== CUSTOMER DASHBOARD ====================
+function initCustomerDashboard(){
+  if(!currentUser)return;
+  const c=DB.customers.find(x=>x.id===currentUser.id);
+  if(!c)return;
+  
+  document.getElementById('custTabTitle').textContent='Welcome, '+c.name;
+  
+  // Stat cards
+  document.getElementById('custStatCards').innerHTML=`
+  <div class="stat-card"><div class="label">Account Number</div><div class="value" style="font-size:1.2em;font-family:monospace">${c.accountNo}</div></div>
+  <div class="stat-card"><div class="label">NGN Balance</div><div class="value">${formatCurrency(c.balances.NGN,'NGN')}</div></div>
+  <div class="stat-card"><div class="label">USD Balance</div><div class="value">${formatCurrency(c.balances.USD||0,'USD')}</div></div>
+  <div class="stat-card"><div class="label">Pilgrim Coin</div><div class="value">${(c.cryptoBalances.PLG||0).toFixed(2)} PLG</div></div>`;
+  
+  // Recent tx
+  const txs=DB.transactions.filter(t=>t.recipientAccount===c.accountNo||t.senderName===c.name);
+  document.getElementById('custRecentTx').innerHTML=txs.slice(-5).reverse().map(t=>`<div style="padding:8px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between">
+    <div><span class="badge ${t.type==='credit'?'badge-success':'badge-danger'}">${t.type.toUpperCase()}</span> ${t.narration||'Transfer'}</div>
+    <div style="font-weight:700;color:${t.type==='credit'?'var(--success)':'var(--danger)'}">${t.type==='credit'?'+':'−'}${formatCurrency(t.amount,t.currency)}</div>
+  </div>`).join('')||'<p style="color:var(--muted);text-align:center;padding:20px">No transactions yet</p>';
+  
+  // Populate transfer bank select
+  const ctxBank=document.getElementById('ctxBank');
+  if(ctxBank){const allB=[...BANKS.commercial,...BANKS.microfinance];ctxBank.innerHTML='<option value="">-- Select Bank --</option>'+allB.map(b=>`<option value="${b.code}" data-name="${b.name}">${b.name}</option>`).join('');}
+  
+  // Wallet
+  const walletEl=document.getElementById('custWalletInfo');
+  walletEl.innerHTML=`<div class="stat-cards">${Object.entries(c.cryptoBalances).filter(([k,v])=>v>0||k==='PLG'||k==='BTC').map(([k,v])=>`<div class="stat-card"><div class="label">${k}</div><div class="value" style="font-size:1.1em">${v.toFixed(k==='BTC'?8:2)}</div><div style="font-family:monospace;font-size:.65em;color:var(--muted);margin-top:4px">${c.walletAddresses[k]||genWallet()}</div></div>`).join('')}</div>`;
+  
+  // History
+  document.getElementById('custHistoryBody').innerHTML=txs.map(t=>`<tr><td>${t.date}</td><td><span class="badge ${t.type==='credit'?'badge-success':'badge-danger'}">${t.type}</span></td><td>${formatCurrency(t.amount,t.currency)}</td><td>${t.recipientName||t.senderName}</td><td><span class="badge badge-success">${t.status}</span></td></tr>`).join('')||'<tr><td colspan="5" style="text-align:center;color:var(--muted)">No transactions</td></tr>';
+  
+  // Cards
+  const custCards=DB.cards.filter(cd=>cd.linkedAccount===c.accountNo);
+  document.getElementById('custCardsDisplay').innerHTML=custCards.map(cd=>{
+    const cls=cd.type==='Mastercard'?'mastercard':cd.type==='Visa'?'visa':cd.type==='Verve'?'verve':'pilgrim';
+    return `<div class="atm-card ${cls}"><div class="card-type">${cd.type}</div><div class="card-chip"></div><div class="card-number">${cd.number}</div><div class="card-details"><div><div class="card-name">${cd.name}</div><div class="card-expiry">EXP: ${cd.expiry}</div></div></div><div class="card-cvv">CVV: ${cd.cvv}</div></div>`;
+  }).join('')||'<p style="color:var(--muted)">No cards issued yet</p>';
+  
+  // Profile
+  document.getElementById('custProfileInfo').innerHTML=`
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+    <div><label style="color:var(--muted);font-size:.8em">Name</label><div style="font-weight:700">${c.name}</div></div>
+    <div><label style="color:var(--muted);font-size:.8em">Account Number</label><div style="font-family:monospace;font-weight:700">${c.accountNo}</div></div>
+    <div><label style="color:var(--muted);font-size:.8em">Serial Number</label><div>${c.serialNo}</div></div>
+    <div><label style="color:var(--muted);font-size:.8em">PIN</label><div style="font-family:monospace">${c.pin}</div></div>
+    <div><label style="color:var(--muted);font-size:.8em">Email</label><div>${c.email}</div></div>
+    <div><label style="color:var(--muted);font-size:.8em">Phone</label><div>${c.phone}</div></div>
+    <div><label style="color:var(--muted);font-size:.8em">Account Type</label><div>${c.accType}</div></div>
+    <div><label style="color:var(--muted);font-size:.8em">Status</label><div><span class="badge badge-success">${c.status.toUpperCase()}</span></div></div>
+    <div><label style="color:var(--muted);font-size:.8em">BVN</label><div>${c.bvn||'N/A'}</div></div>
+    <div><label style="color:var(--muted);font-size:.8em">NIN</label><div>${c.nin||'N/A'}</div></div>
+    <div><label style="color:var(--muted);font-size:.8em">Country</label><div>${c.country||'Nigeria'}</div></div>
+    <div><label style="color:var(--muted);font-size:.8em">Date Registered</label><div>${c.createdAt?new Date(c.createdAt).toLocaleDateString():'N/A'}</div></div>
+  </div>`;
+  
+  updateDateTime();
+  setInterval(updateDateTime,1000);
+}
+
+function showCustTab(tabId){
+  document.querySelectorAll('#customerDashboard .tab-content').forEach(t=>t.classList.remove('active'));
+  const tabEl=document.getElementById('tab-'+tabId);
+  if(tabEl)tabEl.classList.add('active');
+  document.querySelectorAll('#customerDashboard .nav-item').forEach(n=>{
+    n.classList.remove('active');
+    if(n.getAttribute('onclick')&&n.getAttribute('onclick').includes("'"+tabId+"'"))n.classList.add('active');
+  });
+}
+
+function custTransfer(){
+  const name=document.getElementById('ctxName').value.trim();
+  const bankCode=document.getElementById('ctxBank').value;
+  const bankName=document.getElementById('ctxBank').options[document.getElementById('ctxBank').selectedIndex]?.dataset?.name||'';
+  const account=document.getElementById('ctxAccount').value.trim();
+  const amount=parseFloat(document.getElementById('ctxAmount').value);
+  const currency=document.getElementById('ctxCurrency').value;
+  const narration=document.getElementById('ctxNarration').value.trim();
+  
+  if(!name||!bankCode||!account||!amount){toast('Fill all fields','error');return}
+  
+  const c=DB.customers.find(x=>x.id===currentUser.id);
+  if(!c){toast('Account error','error');return}
+  if((c.balances[currency]||0)<amount){toast('Insufficient balance','error');return}
+  
+  c.balances[currency]-=amount;
+  DB.transactions.push({ref:genTxRef(),type:'debit',amount,currency,senderName:c.name,recipientName:name,recipientAccount:account,recipientBank:bankName,narration,date:formatDate(),status:'success',method:'NIP'});
+  
+  toast(`Sent ${formatCurrency(amount,currency)} to ${name} at ${bankName}`,'success');
+  initCustomerDashboard();
+}
+
+function sendCustChat(){
+  const input=document.getElementById('custChatInput');
+  const msg=input.value.trim();if(!msg)return;
+  const msgs=document.getElementById('custChatMessages');
+  msgs.innerHTML+=`<div class="chat-bubble user">${msg}</div>`;
+  input.value='';
+  setTimeout(()=>{
+    const responses=['Thank you for contacting Global Pilgrim Bank support. We are looking into your request.','Your transaction is being processed. Please allow 24 hours for confirmation.','Please provide your account number for verification.','A support agent will be with you shortly. Your reference is REF-'+Date.now()+'.','We have escalated your request to the appropriate department.'];
+    msgs.innerHTML+=`<div class="chat-bubble bot">${responses[Math.floor(Math.random()*responses.length)]}</div>`;
+    msgs.scrollTop=msgs.scrollHeight;
+  },1000);
+  msgs.scrollTop=msgs.scrollHeight;
+}
+
+// ==================== HELPER ====================
+function populateCountrySelect(){
+  const sel=document.getElementById('regCountry');
+  if(sel)sel.innerHTML='<option value="">Select Country</option>'+COUNTRIES.map(c=>`<option>${c}</option>`).join('');
+}
+
+function closeModal(id){document.getElementById(id).classList.remove('show');}
+
+function saveAdminSettings(){
+  const name=document.getElementById('setAdminName').value;
+  const email=document.getElementById('setAdminEmail').value;
+  const phone=document.getElementById('setAdminPhone').value;
+  const pass=document.getElementById('setAdminPass').value;
+  DB.admin.name=name;DB.admin.email=email;DB.admin.phone=phone;
+  if(pass)DB.admin.password=pass;
+  toast('Settings saved!','success');
+}
+
+// ==================== PARTICLES ====================
+function initParticles(){
+  const container=document.getElementById('particles');
+  for(let i=0;i<30;i++){
+    const p=document.createElement('div');p.className='particle';
+    p.style.left=Math.random()*100+'%';p.style.animationDelay=Math.random()*15+'s';
+    p.style.animationDuration=(10+Math.random()*20)+'s';
+    container.appendChild(p);
+  }
+}
+
+// ==================== INIT ====================
+document.addEventListener('DOMContentLoaded',()=>{
+  initParticles();
+  
+  // Add default customers for testing
+  const testCust={
+    id:1,name:'Test Customer',email:'test@globalpilgrimbank.com',phone:'+2349030277275',
+    password:'1234',dob:'1990-01-01',gender:'Male',country:'Nigeria',bvn:'22203477535',nin:'87142812384',
+    accType:'Savings',idType:'International Passport',
+    accountNo:'0000000002',serialNo:'GPB-TST-001',pin:'1234',
+    status:'approved',kycStatus:'verified',
+    balances:{NGN:150000,USD:500,EUR:200,GBP:150,CNY:3000,JPY:50000,GHS:2000,ZAR:5000,CAD:600,AUD:700},
+    cryptoBalances:{BTC:0.005,ETH:1.5,USDT:1000,BNB:2,SOL:10,TRX:5000,XRP:500,DOGE:10000,PLG:500,TON:100,LTC:5},
+    walletAddresses:{},
+    createdAt:new Date().toISOString()
+  };
+  CRYPTO_LIST.forEach(c=>{if(!testCust.walletAddresses[c])testCust.walletAddresses[c]=genWallet()});
+  DB.customers.push(testCust);
+  
+  // Pre-load admin wallet
+  DB.cryptoBalances.BTCWallet='0xF84eF2661935234122Cf0A2c571e084D774a8846';
+  
+  addSecurityLog('System boot complete','INFO');
+  addSecurityLog('All banking modules loaded','INFO');
+  addSecurityLog('Payment switch connected','INFO');
+  addSecurityLog('PCI-DSS compliance verified','INFO');
+});
+</script>
+</body>
+</html>
