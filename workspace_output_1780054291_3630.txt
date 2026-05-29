@@ -1,0 +1,3 @@
+COMMAND PID USER   FD   TYPE DEVICE SIZE/OFF NODE NAME
+python  659 root    3u  IPv4   3085      0t0  TCP *:http-alt (LISTEN)
+python  727 root    3u  IPv4   3085      0t0  TCP *:http-alt (LISTEN)

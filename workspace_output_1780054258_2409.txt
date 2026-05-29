@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Global Pilgrim Bank Plc - Digital Banking Platform</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏦</text></svg>">
+<style>
+:root{--primary:#0a1628;--secondary:#1a2d4a;--accent:#c9a84c;--accent2:#e8c864;--success:#22c55e;--danger:#ef4444;--warning:#f59e0b;--info:#3b82f6;--bg:#0d1b2a;--card:#132238;--text:#e2e8f0;--muted:#94a3b8;--border:#1e3a5f;--glass:rgba(19,34,56,0.85)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;min-height:100vh}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--primary)}::-webkit-scrollbar-thumb{background:var(--accent);border-radius:3px}
+.page{display:none;min-height:100vh}.page.active{display:block}
+/* COVER PAGE */
+#coverPage{background:linear-gradient(135deg,#0a1628 0%,#132238 30%,#1a2d4a 60%,#0a1628 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden}
+#coverPage::before{content:'';position:absolute;width:600px;height:600px;background:radial-gradient(circle,rgba(201,168,76,0.1),transparent 70%);top:-200px;right:-200px;border-radius:50%}
+#coverPage::after{content:'';position:absolute;width:400px;height:400px;background:radial-gradient(circle,rgba(59,130,246,0.08),transparent 70%);bottom:-100px;left:-100px;border-radius:50%}
+.cover-content{text-align:center;z-index:1;padding:20px}
+.bank-logo{font-size:80px;margin-bottom:10px;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.bank-title{font-size:2.5em;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent2),#fff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:5px;letter-spacing:1px}
+.bank-subtitle{font-size:1.1em;color:var(--muted);margin-bottom:8px;letter-spacing:3px;text-transform:uppercase}
+.bank-tagline{font-size:1em;color:var(--accent);font-style:italic;margin-bottom:40px}
+.bank-owner{font-size:.85em;color:var(--muted);margin-bottom:30px}
+.cover-btns{display:flex;gap:15px;flex-wrap:wrap;justify-content:center}
+.btn{padding:14px 32px;border:none;border-radius:12px;font-size:1em;font-weight:600;cursor:pointer;transition:all .3s;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#0a1628;box-shadow:0 4px 20px rgba(201,168,76,0.3)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 30px rgba(201,168,76,0.5)}
+.btn-secondary{background:rgba(201,168,76,0.1);color:var(--accent);border:1px solid var(--accent)}
+.btn-secondary:hover{background:rgba(201,168,76,0.2)}
+.btn-success{background:var(--success);color:#fff}.btn-danger{background:var(--danger);color:#fff}
+.btn-info{background:var(--info);color:#fff}.btn-warning{background:var(--warning);color:#000}
+.btn-sm{padding:8px 16px;font-size:.85em;border-radius:8px}
+.btn-xs{padding:4px 10px;font-size:.75em;border-radius:6px}
+.cover-footer{position:absolute;bottom:20px;text-align:center;color:var(--muted);font-size:.75em;z-index:1}
+.particles{position:absolute;top:0;left:0;width:100%;height:100%;overflow:hidden;z-index:0}
+.particle{position:absolute;width:3px;height:3px;background:var(--accent);border-radius:50%;opacity:.5;animation:float 15s infinite}
+@keyframes float{0%{transform:translateY(100vh) rotate(0);opacity:0}10%{opacity:.5}90%{opacity:.5}100%{transform:translateY(-100vh) rotate(720deg);opacity:0}}
+/* LOGIN PAGE */
+#loginPage{background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px}
+.login-container{background:var(--card);border-radius:20px;padding:40px;width:100%;max-width:420px;border:1px solid var(--border);box-shadow:0 20px 60px rgba(0,0,0,0.5)}
+.login-header{text-align:center;margin-bottom:30px}
+.login-header .logo{font-size:50px;margin-bottom:10px}
+.login-header h2{color:var(--accent);font-size:1.5em}
+.login-tab{display:flex;margin-bottom:25px;background:var(--primary);border-radius:10px;overflow:hidden}
+.login-tab button{flex:1;padding:12px;background:none;border:none;color:var(--muted);font-weight:600;cursor:pointer;transition:.3s}
+.login-tab button.active{background:var(--accent);color:#0a1628}
+.form-group{margin-bottom:18px}
+.form-group label{display:block;margin-bottom:6px;color:var(--muted);font-size:.85em;font-weight:600}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:12px 16px;background:var(--primary);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:1em;transition:.3s}
